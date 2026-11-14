@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../config/app_config.dart';
 import '../notifications/notification_service.dart';
+import 'fcm_push_transport.dart';
 
 /// Pesan push yang sudah dinormalisasi untuk aplikasi.
 class PushMessage {
@@ -94,9 +96,10 @@ class PushService {
 }
 
 final pushTransportProvider = Provider<PushTransport>((ref) {
-  // Ganti dengan implementasi FCM setelah google-services.json /
-  // GoogleService-Info.plist tersedia (lihat catatan integrasi).
-  return NoopPushTransport();
+  if (!AppConfig.pushEnabled) {
+    return NoopPushTransport();
+  }
+  return FcmPushTransport();
 });
 
 final pushServiceProvider = Provider<PushService>((ref) {

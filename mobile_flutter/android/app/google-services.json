@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "979360201100",
+    "project_id": "e-spp-sekolah-c3801",
+    "storage_bucket": "e-spp-sekolah-c3801.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:979360201100:android:910d928e5d1bd44b3f3ea9",
+        "android_client_info": {
+          "package_name": "id.sch.espp.espp_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCM50N26E5VI7RZ0ikACm4SFwc9bsvyVpA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
