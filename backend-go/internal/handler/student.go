@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 
 	"spp-backend/internal/auth"
@@ -97,7 +98,21 @@ func StudentLogin(db *gorm.DB, tm *auth.TokenManager) gin.HandlerFunc {
 			}
 		}
 
+		// Pengguna yang terdaftar di database wajib lolos verifikasi password.
+		if foundInDB && user.Password != "" {
+			if bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password)) != nil {
+				response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+				return
+			}
+		}
+
 		if !foundInDB {
+			if db != nil {
+				response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+				return
+			}
+
+			// Mode demo tanpa database (mis. unit test / preview).
 			if req.Password == "salah" {
 				response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
 				return

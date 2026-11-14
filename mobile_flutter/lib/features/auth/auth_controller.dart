@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/constants/api_constants.dart';
 import '../../core/network/dio_client.dart';
+import '../../core/push/push_service.dart';
 import '../../core/storage/token_storage.dart';
 import 'auth_models.dart';
 
@@ -38,6 +41,7 @@ class AuthController extends StateNotifier<AuthStatus> {
           persist: remember,
         );
     state = AuthStatus.signedIn;
+    unawaited(_ref.read(pushServiceProvider).registerDeviceToken());
   }
 
   Future<void> logout() async {

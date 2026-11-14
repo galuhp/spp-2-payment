@@ -19,9 +19,10 @@ type Handlers struct {
 	Login         gin.HandlerFunc
 	PublicReceipt gin.HandlerFunc
 
-	StudentDashboard gin.HandlerFunc
-	StudentCard      gin.HandlerFunc
-	StudentReceipt   gin.HandlerFunc
+	StudentDashboard    gin.HandlerFunc
+	StudentCard         gin.HandlerFunc
+	StudentReceipt      gin.HandlerFunc
+	RegisterDeviceToken gin.HandlerFunc
 
 	WaliTunggakan gin.HandlerFunc
 	WaliRekap     gin.HandlerFunc
@@ -129,6 +130,7 @@ func New(deps Deps) *gin.Engine {
 	siswa.GET("/dashboard", handlerOr(handlers.StudentDashboard))
 	siswa.GET("/kartu-spp", handlerOr(handlers.StudentCard))
 	siswa.GET("/kuitansi/:kode", handlerOr(handlers.StudentReceipt))
+	siswa.POST("/device-token", handlerOr(handlers.RegisterDeviceToken))
 
 	wali := api.Group("/wali", authJWT, role(middleware.RoleWaliKelas))
 	wali.GET("/tunggakan", handlerOr(handlers.WaliTunggakan))

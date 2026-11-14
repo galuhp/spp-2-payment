@@ -14,8 +14,8 @@ import (
 	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 
-	"spp-backend/internal/cache"
 	"spp-backend/internal/auth"
+	"spp-backend/internal/cache"
 	"spp-backend/internal/config"
 	"spp-backend/internal/handler"
 	"spp-backend/internal/license"
@@ -54,7 +54,7 @@ func main() {
 	defer sqlDB.Close()
 
 	if cfg.AutoMigrate {
-		if err := db.AutoMigrate(&model.AuditLog{}); err != nil {
+		if err := db.AutoMigrate(&model.AuditLog{}, &model.DeviceToken{}); err != nil {
 			slog.Error("gagal menjalankan auto migrate", "error", err)
 			os.Exit(1)
 		}
@@ -73,21 +73,22 @@ func main() {
 		Health: handler.Health,
 		Ready:  handler.Ready(db, store),
 
-		Login:            handler.StudentLogin(db, tm),
-		PublicReceipt:    handler.PublicReceipt(cfg.JWTSecret),
-		StudentDashboard: handler.StudentDashboard(db),
-		StudentCard:      handler.StudentCard(db, cfg.JWTSecret),
-		StudentReceipt:   handler.StudentReceipt(db, cfg.JWTSecret),
-		WaliTunggakan:    handler.WaliTunggakan(db),
-		WaliRekap:        handler.WaliRekap(db),
-		CreatePayment:    handler.NotImplemented,
-		GetPayment:       handler.NotImplemented,
-		CreateExpense:    handler.NotImplemented,
-		VoidPayment:      handler.NotImplemented,
-		AdminUsers:       handler.NotImplemented,
-		AdminTariffs:     handler.NotImplemented,
-		ProReport:        handler.NotImplemented,
-		ProExport:        handler.NotImplemented,
+		Login:               handler.StudentLogin(db, tm),
+		PublicReceipt:       handler.PublicReceipt(cfg.JWTSecret),
+		StudentDashboard:    handler.StudentDashboard(db),
+		StudentCard:         handler.StudentCard(db, cfg.JWTSecret),
+		StudentReceipt:      handler.StudentReceipt(db, cfg.JWTSecret),
+		RegisterDeviceToken: handler.RegisterDeviceToken(db),
+		WaliTunggakan:       handler.WaliTunggakan(db),
+		WaliRekap:           handler.WaliRekap(db),
+		CreatePayment:       handler.NotImplemented,
+		GetPayment:          handler.NotImplemented,
+		CreateExpense:       handler.NotImplemented,
+		VoidPayment:         handler.NotImplemented,
+		AdminUsers:          handler.NotImplemented,
+		AdminTariffs:        handler.NotImplemented,
+		ProReport:           handler.NotImplemented,
+		ProExport:           handler.NotImplemented,
 	}
 
 	engine := router.New(router.Deps{
