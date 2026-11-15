@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"golang.org/x/crypto/bcrypt"
 	"gorm.io/gorm"
 
 	"spp-backend/internal/auth"
@@ -83,69 +84,46 @@ func StudentLogin(db *gorm.DB, tm *auth.TokenManager) gin.HandlerFunc {
 			return
 		}
 
+		if db == nil {
+			response.Error(c, http.StatusServiceUnavailable, response.CodeInternalServerError, "Layanan otentikasi tidak tersedia.")
+			return
+		}
+
 		username := strings.TrimSpace(req.Username)
 		var user UserRecord
+		if err := db.Where("username = ? OR id IN (SELECT user_id FROM siswas WHERE nisn = ? OR nis = ?)",
+			username, username, username).First(&user).Error; err != nil || user.ID == 0 {
+			response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+			return
+		}
+
+		if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password)); err != nil {
+			response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+			return
+		}
+
 		var siswa SiswaRecord
-
-		foundInDB := false
-		if db != nil {
-			err := db.Where("username = ? OR id IN (SELECT user_id FROM siswas WHERE nisn = ? OR nis = ?)",
-				username, username, username).First(&user).Error
-			if err == nil && user.ID > 0 {
-				foundInDB = true
-				_ = db.Where("user_id = ? OR nisn = ?", user.ID, username).First(&siswa).Error
-			}
+		var siswaID *uint
+		if err := db.Where("user_id = ? OR nisn = ?", user.ID, username).First(&siswa).Error; err == nil && siswa.ID > 0 {
+			siswaID = &siswa.ID
 		}
 
-		if !foundInDB {
-			if req.Password == "salah" {
-				response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
-				return
-			}
-			if strings.Contains(strings.ToLower(username), "wali") {
-				user = UserRecord{
-					ID:       2,
-					Name:     "Drs. Bambang Sudarsono, M.Pd",
-					Username: username,
-					Role:     middleware.RoleWaliKelas,
-				}
-				token, _, err := tm.Issue(user.ID, user.Username, user.Role, nil)
-				if err != nil {
-					response.Error(c, http.StatusInternalServerError, response.CodeInternalServerError, "Gagal menerbitkan token akses.")
-					return
-				}
-				response.Success(c, http.StatusOK, "Login berhasil sebagai Wali Kelas.", gin.H{
-					"token": token,
-					"role":  user.Role,
-					"name":  user.Name,
-				})
-				return
-			}
-			user = UserRecord{
-				ID:       1,
-				Name:     "M. Rizky Pratama",
-				Username: username,
-				Role:     middleware.RoleSiswa,
-			}
-			siswa = SiswaRecord{
-				ID:   1,
-				Nama: "M. Rizky Pratama",
-				NISN: username,
-			}
-		}
-
-		token, _, err := tm.Issue(user.ID, user.Username, user.Role, &siswa.ID)
+		token, _, err := tm.Issue(user.ID, user.Username, user.Role, siswaID)
 		if err != nil {
 			response.Error(c, http.StatusInternalServerError, response.CodeInternalServerError, "Gagal menerbitkan token akses.")
 			return
 		}
 
-		response.Success(c, http.StatusOK, "Login berhasil.", gin.H{
-			"token":    token,
-			"role":     user.Role,
-			"name":     user.Name,
-			"siswa_id": siswa.ID,
-		})
+		res := gin.H{
+			"token": token,
+			"role":  user.Role,
+			"name":  user.Name,
+		}
+		if siswaID != nil {
+			res["siswa_id"] = *siswaID
+		}
+
+		response.Success(c, http.StatusOK, "Login berhasil.", res)
 	}
 }
 
