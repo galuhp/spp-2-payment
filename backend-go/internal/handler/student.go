@@ -84,18 +84,28 @@ func StudentLogin(db *gorm.DB, tm *auth.TokenManager) gin.HandlerFunc {
 			return
 		}
 
+		if db == nil {
+			response.Error(c, http.StatusServiceUnavailable, response.CodeInternalServerError, "Layanan otentikasi tidak tersedia.")
+			return
+		}
+
 		username := strings.TrimSpace(req.Username)
 		var user UserRecord
-		var siswa SiswaRecord
+		if err := db.Where("username = ? OR id IN (SELECT user_id FROM siswas WHERE nisn = ? OR nis = ?)",
+			username, username, username).First(&user).Error; err != nil || user.ID == 0 {
+			response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+			return
+		}
 
-		foundInDB := false
-		if db != nil {
-			err := db.Where("username = ? OR id IN (SELECT user_id FROM siswas WHERE nisn = ? OR nis = ?)",
-				username, username, username).First(&user).Error
-			if err == nil && user.ID > 0 {
-				foundInDB = true
-				_ = db.Where("user_id = ? OR nisn = ?", user.ID, username).First(&siswa).Error
-			}
+		if err := bcrypt.CompareHashAndPassword([]byte(user.Password), []byte(req.Password)); err != nil {
+			response.Error(c, http.StatusUnauthorized, response.CodeUnauthenticated, "NISN atau kata sandi tidak valid.")
+			return
+		}
+
+		var siswa SiswaRecord
+		var siswaID *uint
+		if err := db.Where("user_id = ? OR nisn = ?", user.ID, username).First(&siswa).Error; err == nil && siswa.ID > 0 {
+			siswaID = &siswa.ID
 		}
 
 		// Pengguna yang terdaftar di database wajib lolos verifikasi password.
@@ -147,20 +157,25 @@ func StudentLogin(db *gorm.DB, tm *auth.TokenManager) gin.HandlerFunc {
 				Nama: "M. Rizky Pratama",
 				NISN: username,
 			}
+			siswaID = &siswa.ID
 		}
 
-		token, _, err := tm.Issue(user.ID, user.Username, user.Role, &siswa.ID)
+		token, _, err := tm.Issue(user.ID, user.Username, user.Role, siswaID)
 		if err != nil {
 			response.Error(c, http.StatusInternalServerError, response.CodeInternalServerError, "Gagal menerbitkan token akses.")
 			return
 		}
 
-		response.Success(c, http.StatusOK, "Login berhasil.", gin.H{
-			"token":    token,
-			"role":     user.Role,
-			"name":     user.Name,
-			"siswa_id": siswa.ID,
-		})
+		res := gin.H{
+			"token": token,
+			"role":  user.Role,
+			"name":  user.Name,
+		}
+		if siswaID != nil {
+			res["siswa_id"] = *siswaID
+		}
+
+		response.Success(c, http.StatusOK, "Login berhasil.", res)
 	}
 }
 
