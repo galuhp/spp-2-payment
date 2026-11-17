@@ -39,6 +39,7 @@
         }
 
         thead { display: table-header-group; }
+        .signature-block { break-inside: avoid; page-break-inside: avoid; }
         tr { break-inside: avoid; page-break-inside: avoid; }
 
         h1 { font-size: 13px !important; line-height: 1.25 !important; }

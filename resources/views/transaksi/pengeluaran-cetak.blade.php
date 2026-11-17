@@ -9,16 +9,42 @@
     <style>
         @media print {
             .no-print { display: none !important; }
-            body { font-size: 11px; background: #fff !important; padding: 0 !important; }
-            @page { margin: 1cm; size: A5 landscape; }
+
+            html, body {
+                background: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body { font-size: 11px; padding: 0 !important; }
+
+            @page { margin: 10mm; size: A5 landscape; }
+
             .voucher-card {
                 box-shadow: none !important;
                 border: 1px solid #18181b !important;
                 border-radius: 0 !important;
                 margin: 0 !important;
+                padding: 8mm !important;
                 width: 100% !important;
                 max-width: none !important;
             }
+
+            table { font-size: 10.5px; }
+
+            .voucher-card { padding: 4mm !important; }
+            .voucher-card .mb-4 { margin-bottom: 0.45rem !important; }
+            .voucher-card .mt-8 { margin-top: 0.6rem !important; }
+            .voucher-card .mb-16 { margin-bottom: 2.1rem !important; }
+            .voucher-card table td {
+                padding-top: 3px !important;
+                padding-bottom: 3px !important;
+            }
+            .voucher-card table td.py-3 {
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+            }
+            tr { break-inside: avoid; page-break-inside: avoid; }
         }
     </style>
 </head>

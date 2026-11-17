@@ -7,50 +7,30 @@
     <title>Laporan Rekapitulasi Pengeluaran Sekolah - {{ $sekolah->nama_sekolah }}</title>
     @include('partials.app-icon')
     @vite(['resources/css/app.css'])
+    @include('laporan.partials.print-style', ['orientation' => 'landscape', 'pageClass' => '.report-page', 'tableFontSize' => '9px'])
     <style>
-        .terbilang-row td {
-            height: 42px;
-            vertical-align: middle;
-        }
-
-        @media print {
-            .no-print { display: none !important; }
-            body { font-size: 10px; background: #fff !important; padding: 0 !important; }
-            @page { margin: 1cm; size: A4 landscape; }
-            .report-page {
-                display: flex;
-                flex-direction: column;
-                min-height: 18.98cm;
-                max-width: none !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                break-after: page;
-                page-break-after: always;
-            }
-            .report-footer {
-                margin-top: auto !important;
-            }
-            .report-page:last-child {
-                break-after: auto;
-                page-break-after: auto;
-            }
-            table { font-size: 9px; }
-            th, td { padding: 3px 5px !important; }
-            .terbilang-row td { height: 30px; }
-            thead { display: table-header-group; }
-            tr { break-inside: avoid; }
-        }
+        .terbilang-row td { height: 38px; vertical-align: middle; }
     </style>
 </head>
 <body class="bg-zinc-100 p-4 sm:p-8 text-zinc-900 antialiased font-print">
     @php
         $perHalaman = 16;
-        $halamanData = $pengeluarans->isEmpty()
-            ? collect([collect()])
-            : $pengeluarans->chunk($perHalaman);
+        $maksHalamanAkhir = 12;
+
+        if ($pengeluarans->isEmpty()) {
+            $halamanData = collect([collect()]);
+        } else {
+            $halamanData = $pengeluarans->chunk($perHalaman)->values();
+            $terakhir = $halamanData->pop();
+
+            if ($terakhir->count() > $maksHalamanAkhir) {
+                $halamanData->push($terakhir->take($maksHalamanAkhir));
+                $halamanData->push($terakhir->slice($maksHalamanAkhir)->values());
+            } else {
+                $halamanData->push($terakhir);
+            }
+        }
+
         $totalHalaman = $halamanData->count();
     @endphp
 
@@ -64,6 +44,7 @@
     </div>
 
     @foreach ($halamanData as $halamanIndex => $barisHalaman)
+        @php $nomorAwal = $halamanData->take($halamanIndex)->sum(fn ($h) => $h->count()); @endphp
         <section class="report-page max-w-6xl mx-auto mb-6 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-zinc-200">
             <!-- Kop Surat Ringkas -->
             <div class="mb-3 flex items-center gap-3 border-b border-zinc-400 pb-2">
@@ -114,7 +95,7 @@
                 <tbody class="divide-y divide-zinc-200">
                     @forelse($barisHalaman as $item)
                         <tr>
-                            <td class="py-1.5 px-2 border-r border-zinc-200 text-center">{{ $halamanIndex * $perHalaman + $loop->iteration }}</td>
+                            <td class="py-1.5 px-2 border-r border-zinc-200 text-center">{{ $nomorAwal + $loop->iteration }}</td>
                             <td class="py-1.5 px-2 border-r border-zinc-200 font-mono whitespace-nowrap font-semibold">{{ $item->nomor_transaksi }}</td>
                             <td class="py-1.5 px-2 border-r border-zinc-200 whitespace-nowrap">{{ $item->tanggal->format('d/m/Y') }}</td>
                             <td class="py-1.5 px-2 border-r border-zinc-200 whitespace-nowrap">{{ $item->labelKategori() }}</td>
@@ -156,7 +137,7 @@
 
             @if ($halamanIndex === $halamanData->count() - 1)
                 <!-- Tanda Tangan (di atas footer halaman terakhir) -->
-                <div class="mx-auto mt-5 grid max-w-2xl grid-cols-2 gap-16 text-center text-[10px]">
+                <div class="signature-block mx-auto mt-5 grid max-w-2xl grid-cols-2 gap-16 text-center text-[10px]">
                     <div>
                         <p class="text-zinc-600 leading-snug">
                             Mengetahui,<br>
