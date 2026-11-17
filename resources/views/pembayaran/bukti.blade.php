@@ -11,8 +11,20 @@
     <style>
         @media print {
             .no-print { display: none !important; }
-            body { background: #fff !important; color: #0f172a !important; }
-            @page { margin: 1cm; size: auto; }
+
+            html, body {
+                background: #fff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            body { padding: 0 !important; }
+            @page { margin: 12mm; size: A4 portrait; }
+
+            .max-w-xl { max-width: none !important; }
+            .shadow-sm, .shadow-md { box-shadow: none !important; }
+            .rounded-xl { border-radius: 0 !important; }
         }
     </style>
 </head>
