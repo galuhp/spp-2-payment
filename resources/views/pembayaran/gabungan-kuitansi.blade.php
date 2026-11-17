@@ -9,10 +9,30 @@
     <style>
         @media print {
             .no-print { display: none !important; }
-            body { font-size: 12px; background: #fff !important; }
-            .kuitansi { page-break-after: always; box-shadow: none !important; border: 0 !important; }
-            .kuitansi:last-of-type { page-break-after: auto; }
-            @page { margin: 1cm; size: auto; }
+            html, body {
+                background: #fff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body { font-size: 11px; padding: 0 !important; }
+            @page { margin: 12mm; size: auto; }
+            .kuitansi {
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                break-after: page;
+                page-break-after: always;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .kuitansi:last-of-type {
+                break-after: auto;
+                page-break-after: auto;
+            }
+            .kuitansi-table { font-size: 10px; }
         }
     </style>
 </head>

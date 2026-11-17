@@ -184,12 +184,12 @@
                             {{ $sekolah->alamatLengkap() }} &bull; Telp. {{ $sekolah->no_telp }}
                             @if($sekolah->email) &bull; {{ $sekolah->email }} @endif
                         </p>
-                        <p class="text-[8.5px] leading-snug text-zinc-500">
+                        <p class="text-[9px] leading-snug text-zinc-500">
                             @if($sekolah->website) Website: {{ $sekolah->website }} &bull; @endif
                             NPSN: {{ $sekolah->npsn ?? '-' }}
                         </p>
                     </div>
-                    <div class="shrink-0 text-right text-[8.5px] leading-snug text-zinc-500">
+                    <div class="shrink-0 text-right text-[9px] leading-snug text-zinc-500">
                         <div class="font-semibold uppercase tracking-wide text-zinc-600">Dicetak</div>
                         <div>{{ $dicetakPada }} WIB</div>
                     </div>
@@ -198,10 +198,10 @@
 
             <!-- Judul Laporan -->
             <div class="mb-3 text-center">
-                <h2 class="text-[12.5px] font-bold uppercase leading-tight tracking-[.04em] underline decoration-1 underline-offset-2">
+                <h2 class="text-[13px] font-bold uppercase leading-tight tracking-[.04em] underline decoration-1 underline-offset-2">
                     Laporan Rekapitulasi Penerimaan Pembayaran
                 </h2>
-                <div class="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[9.5px] text-zinc-700">
+                <div class="mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[10px] text-zinc-700">
                     <span>Periode:
                         <strong class="font-semibold text-zinc-900">{{ \Carbon\Carbon::parse($tglAwal)->translatedFormat('d F Y') }} – {{ \Carbon\Carbon::parse($tglAkhir)->translatedFormat('d F Y') }}</strong>
                     </span>
@@ -264,7 +264,7 @@
                             <td class="wrap">
                                 <div>{{ $item->namaPos() }}</div>
                                 @if($sub = $item->subsidi())
-                                    <div class="text-[8.5px] font-normal italic text-zinc-500">* Diskon {{ $sub->persentase }}%</div>
+                                    <div class="text-[9px] font-normal italic text-zinc-500">* Diskon {{ $sub->persentase }}%</div>
                                 @endif
                             </td>
                             <td class="nowrap">
@@ -294,7 +294,7 @@
                             </td>
                             <td colspan="3" class="num py-2 pr-3 text-[11px]">Rp {{ number_format($totalPenerimaan, 0, ',', '.') }}</td>
                         </tr>
-                        <tr class="terbilang-row text-[9.5px]">
+                        <tr class="terbilang-row text-[10px]">
                             <td colspan="11" class="px-3 text-left">
                                 <span class="font-bold uppercase tracking-wide text-zinc-600">Terbilang:</span>
                                 <em class="ml-1 font-semibold">{{ \App\Support\Terbilang::rupiah((int) $totalPenerimaan) }}</em>
@@ -317,7 +317,7 @@
                         </p>
                         <div class="h-12"></div>
                         <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ $sekolah->nama_kepala_sekolah }}</p>
-                        <p class="mt-0.5 text-[8.5px] text-zinc-500">NIP. {{ $sekolah->nip_kepala_sekolah ?? '-' }}</p>
+                        <p class="mt-0.5 text-[9px] text-zinc-500">NIP. {{ $sekolah->nip_kepala_sekolah ?? '-' }}</p>
                     </div>
                     <div>
                         <p class="leading-snug text-zinc-600">
@@ -326,13 +326,13 @@
                         </p>
                         <div class="h-12"></div>
                         <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ auth()->user()->name }}</p>
-                        <p class="mt-0.5 text-[8.5px] text-zinc-500">NIP / ID: {{ auth()->user()->username }}</p>
+                        <p class="mt-0.5 text-[9px] text-zinc-500">NIP / ID: {{ auth()->user()->username }}</p>
                     </div>
                 </div>
             @endif
 
             <!-- Footer Halaman -->
-            <footer class="report-footer flex items-center justify-between gap-3 border-t border-zinc-200 pt-1.5 text-[8.5px] text-zinc-500">
+            <footer class="report-footer flex items-center justify-between gap-3 border-t border-zinc-200 pt-1.5 text-[9px] text-zinc-500">
                 <span class="truncate">{{ $sekolah->nama_sekolah }} — Laporan Rekapitulasi Pembayaran</span>
                 <span class="shrink-0">Halaman {{ $halamanIndex + 1 }} dari {{ $totalHalaman }}</span>
             </footer>
