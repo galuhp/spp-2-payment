@@ -7,25 +7,7 @@
     <title>Kartu Pembayaran Siswa - {{ $sekolah->nama_sekolah }}</title>
     @include('partials.app-icon')
     @vite(['resources/css/app.css'])
-    <style>
-        @media print {
-            .no-print { display: none !important; }
-            body { font-size: 10px; background: #fff !important; padding: 0 !important; }
-            @page { margin: 1cm; size: A4 portrait; }
-            .report-card {
-                max-width: none !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-            }
-            table { font-size: 9px; }
-            th, td { padding: 3px 5px !important; }
-            thead { display: table-header-group; }
-            tr { break-inside: avoid; page-break-inside: avoid; }
-        }
-    </style>
+    @include('laporan.partials.print-style', ['orientation' => 'portrait', 'pageClass' => '.report-card', 'tableFontSize' => '9.5px'])
 </head>
 <body class="bg-zinc-100 p-4 sm:p-8 text-zinc-900 antialiased font-print">
     @php
