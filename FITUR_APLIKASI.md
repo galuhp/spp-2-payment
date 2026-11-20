@@ -10,7 +10,7 @@ Dokumen ini merangkum seluruh fitur utama **Aplikasi E-SPP Sekolah** dengan baha
 - **Kuitansi Digital Ber-QR Code Anti-Palsu** — Setiap kuitansi dilengkapi QR Code ber-token kriptografis (HMAC-SHA256) yang bisa dipindai orang tua untuk verifikasi keaslian secara instan tanpa perlu login.
 - **Transparan bagi Siswa & Orang Tua** — Portal mandiri untuk memantau kartu tagihan 12 bulan, sisa biaya non-SPP, serta mengunduh ulang kuitansi kapan saja.
 - **Akuntabel & Siap Audit** — Nomor kuitansi berurutan otomatis tanpa celah, sistem *Void* (pembatalan tercatat dengan alasan tanpa menghapus jejak nomor kuitansi), dan Log Aktivitas lengkap.
-- **Dukungan Beasiswa / Tanggungan Pemerintah** — Penandaan siswa penerima bantuan pemerintah baik untuk SPP penuh maupun pos biaya tertentu lengkap dengan rekap laporannya.
+- **Dukungan Beasiswa, Subsidi & Tanggungan Pemerintah** — Penandaan siswa penerima bantuan pemerintah (SPP penuh maupun pos biaya tertentu) serta subsidi/potongan persentase fleksibel (anak guru, prestasi, afirmasi, yayasan) lengkap dengan rekap laporannya.
 
 ---
 
@@ -49,7 +49,9 @@ Dokumen ini merangkum seluruh fitur utama **Aplikasi E-SPP Sekolah** dengan baha
 
 ---
 
-## 2. Modul Tanggungan Pemerintah / Beasiswa
+## 2. Modul Keringanan Biaya: Tanggungan Pemerintah & Subsidi
+
+### A. Tanggungan Pemerintah / Beasiswa
 
 1. **Penandaan Cakupan Fleksibel per Siswa**
    - Dapat menandai siswa sebagai penerima bantuan untuk **SPP Bulanan penuh** maupun **Pos Biaya tertentu** (mis. bebas Uang Gedung atau Biaya Ujian saja).
@@ -57,6 +59,19 @@ Dokumen ini merangkum seluruh fitur utama **Aplikasi E-SPP Sekolah** dengan baha
    - Mendukung tanggal mulai ditanggung serta fitur pencabutan status lengkap dengan alasan pencabutan.
 3. **Proteksi Tagihan Otomatis**
    - Bulan SPP atau pos biaya yang berstatus *Ditanggung Pemerintah* otomatis terkunci di kasir sehingga tidak tertagih ganda ke siswa.
+
+### B. Subsidi / Potongan Persentase
+
+1. **Potongan Fleksibel 1%–100%**
+   - Subsidi dapat diterapkan untuk **SPP Bulanan**, **Pos Biaya Non-SPP tertentu**, atau **semua biaya sekaligus**.
+2. **Kategori Penerima & Dokumen Pendukung**
+   - Jenis subsidi: **Anak Guru/Karyawan**, **Beasiswa Prestasi**, **Afirmasi/Keringanan Ekonomi**, **Bantuan Yayasan**, dan **Khusus/Lainnya**, dilengkapi nomor SK dan keterangan.
+3. **Berlaku per Periode & Bisa Dinonaktifkan**
+   - Mendukung tanggal mulai/selesai, keterkaitan dengan tahun ajaran, serta status aktif/nonaktif tanpa menghapus riwayat.
+4. **Potongan Otomatis di Kasir**
+   - Kewajiban bayar siswa otomatis dihitung ulang setelah dipotong subsidi, sehingga kasir langsung menagih nominal bersih (sisa kewajiban).
+5. **Pengelolaan dari Data Siswa**
+   - Seluruh subsidi dikelola dari halaman detail siswa (tab **Subsidi**), sejajar dengan tab **Ditanggung Pemerintah**.
 
 ---
 
@@ -142,27 +157,42 @@ Seluruh laporan dilengkapi tampilan pratinjau interaktif dan **mode cetak dokume
    - Mencatat setiap aktivitas sensitif (pembuatan/pembatalan pembayaran, perubahan role, kenaikan kelas, impor data) lengkap dengan waktu, nama pelaku, deskripsi, dan alamat IP.
 4. **Performa Tinggi & Siap Produksi**
    - Dibangun di atas Laravel & Filament modern dengan dukungan penuh caching in-memory **Redis**, **PHP OPcache**, serta skrip otomatis untuk *deployment zero-downtime* (`deploy.sh`), *rollback* instan, dan pencadangan terenkripsi (`backup.sh`).
+5. **Buku Panduan Penggunaan Terintegrasi**
+   - Halaman panduan dalam aplikasi yang membahas 9 topik (role & akses, master data, kasir, pengeluaran, subsidi, kenaikan/kelulusan, laporan, portal siswa, dan FAQ), dapat dicetak maupun diunduh sebagai dokumen `.md`.
+6. **Dashboard Adaptif per Peran**
+   - Widget ringkasan otomatis menyesuaikan pengguna: total pembayaran & progres 12 bulan untuk siswa, ringkasan tunggakan untuk wali kelas, serta statistik penerimaan dan daftar transaksi terakhir untuk staf.
+7. **Personalisasi Tampilan (*Theme Customizer*)**
+   - Pengaturan *density*, palet warna, warna aksen, radius, gaya sidebar, *workspace*, dan tingkat kontras (khusus Administrator), tersimpan per pengguna.
 
 ---
 
-## 8. Segmentasi Paket Produk (Basic vs Pro)
+## 8. Paket Produk & Kesiapan Lisensi (Basic / Pro)
 
-Aplikasi telah dilengkapi sistem *feature gate* bawaan (`SPP_TIER=basic|pro`) untuk memudahkan pemasaran dalam dua edisi:
+**Status rilis saat ini: satu paket — seluruh fitur aktif (setara Basic penuh).**
 
-| Fitur / Modul | Paket **Basic** | Paket **Pro** |
-|---|:---:|:---:|
-| Master Data (Tahun Ajaran, Jurusan, Master Kelas Lintas TA, Siswa, Tarif SPP & Non-SPP) | ✓ (Kuota s.d. 200 Siswa Aktif) | ✓ (**Unlimited Siswa**) |
-| Entri Pembayaran SPP Standar & Cetak Kuitansi | ✓ | ✓ |
-| Laporan Penerimaan & Laporan Tunggakan Dasar | ✓ | ✓ |
-| **Loket Kasir Cepat (*POS Style*)** | — | ✓ |
-| **Transaksi Pengeluaran Operasional Sekolah & Cetak Voucher Kas Keluar** | — | ✓ |
-| **Pembayaran Gabungan / Kolektif Kelas & Rekonsiliasi Bank (Excel)** | — | ✓ |
-| **Impor Siswa Massal via Excel (*Staging Validation* & Tarif Baku Tingkat)** | — | ✓ |
-| **Kenaikan Kelas *Batch*, Retensi Tunggakan & Kelulusan Massal + *Rollback*** | — | ✓ |
-| **Cetak Tunggakan per Kelas (Lembar Distribusi Wali Kelas)** | — | ✓ |
-| **Tanggungan Pemerintah / Beasiswa & Laporan Beasiswa** | — | ✓ |
-| **Rekap Potensi vs Realisasi Penerimaan & Kartu Pembayaran Siswa (*Ledger*)** | — | ✓ |
-| **Verifikasi QR Code Kuitansi Publik Anti-Palsu (HMAC-SHA256)** | — | ✓ |
-| **Portal Mandiri Siswa & Orang Tua** | — | ✓ |
-| **Login Google OAuth & Manajemen Matriks Hak Akses + Log Audit** | — | ✓ |
+- Konfigurasi segmen memakai `APP_TIER` pada `config/spp.php` dengan nilai `basic` (default) atau `pro`.
+- Seluruh fitur pada rilis ini terdaftar sebagai `basic` di `config/spp.php`: `pembayaran_kasir`, `pembayaran_kolektif`, `tanggungan_pemerintah`, `laporan_standar`, dan `kenaikan_dan_kelulusan`.
+- Belum ada halaman/resource yang memakai trait `RequiresProTier`, sehingga saat ini paket Basic membuka **semua** fitur di atas.
+- Kerangka penguncian sudah tersedia bila nanti dibutuhkan: trait `RequiresProTier`, helper `LisensiPaket::hasFeature()`, directive `@pro`, middleware `pro`, serta opsi `APP_SHOW_LOCKED_PRO_NAV=true` untuk menampilkan menu Pro terkunci (berbadge **PRO**) di sidebar.
+
+### Kesiapan Segmentasi ke Depan
+
+| Fitur / Modul | Tersedia Sekarang | Rekomendasi Paket |
+|---|:---:|---|
+| Master Data (Tahun Ajaran, Jurusan, Master Kelas Lintas TA, Siswa, Tarif SPP & Non-SPP) | ✓ | Basic |
+| Entri Pembayaran SPP Standar & Cetak Kuitansi | ✓ | Basic |
+| Laporan Penerimaan & Laporan Tunggakan Dasar | ✓ | Basic |
+| Loket Kasir Cepat (*POS Style*) | ✓ | Basic / Pro |
+| Transaksi Pengeluaran Operasional Sekolah & Cetak Voucher Kas Keluar | ✓ | Basic / Pro |
+| Pembayaran Gabungan / Kolektif Kelas & Rekonsiliasi Bank (Excel) | ✓ | Basic / Pro |
+| Impor Siswa Massal via Excel (*Staging Validation* & Tarif Baku Tingkat) | ✓ | Basic / Pro |
+| Kenaikan Kelas *Batch*, Retensi Tunggakan & Kelulusan Massal + *Rollback* | ✓ | Basic / Pro |
+| Cetak Tunggakan per Kelas (Lembar Distribusi Wali Kelas) | ✓ | Basic / Pro |
+| Tanggungan Pemerintah, Subsidi Persentase & Laporan Beasiswa | ✓ | Basic / Pro |
+| Rekap Potensi vs Realisasi Penerimaan & Kartu Pembayaran Siswa (*Ledger*) | ✓ | Basic / Pro |
+| Verifikasi QR Code Kuitansi Publik Anti-Palsu (HMAC-SHA256) | ✓ | Basic / Pro |
+| Portal Mandiri Siswa & Orang Tua | ✓ | Basic / Pro |
+| Login Google OAuth & Manajemen Matriks Hak Akses + Log Audit | ✓ | Basic / Pro |
+
+> **Catatan implementasi:** batas kuota siswa (misalnya 200 siswa aktif untuk paket Basic) **belum** diterapkan di kode. Bila paket Basic/Pro akan dijual terpisah, kuota tersebut perlu ditambahkan sebagai validasi tersendiri (mis. pada pembuatan/impor siswa).
 

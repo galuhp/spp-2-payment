@@ -42,14 +42,14 @@ Aplikasi web manajemen pembayaran SPP (Sumbangan Pembinaan Pendidikan) dan biaya
 Aplikasi mendukung pengaturan edisi paket melalui variabel `.env` (`config/spp.php` & [`App\Support\LisensiPaket`](app/Support/LisensiPaket.php)):
 
 ```env
-SPP_TIER=pro                  # pilihan: basic | pro
-SPP_MAX_SISWA_BASIC=200       # batas kuota siswa aktif pada paket Basic
-SPP_ENABLED_FEATURES=         # opsional: daftar fitur ala-carte dipisahkan koma
-SPP_DISABLED_FEATURES=        # opsional: daftar fitur yang dinonaktifkan
+APP_TIER=basic                 # pilihan: basic | pro
+APP_SHOW_LOCKED_PRO_NAV=false  # true = tampilkan menu Pro terkunci (badge PRO) di sidebar
 ```
 
-- **Basic**: Kasir SPP Standar, Cetak Kuitansi Standar, Data Master (Siswa, Kelas, Jurusan, Tahun Ajaran, Tarif SPP), Laporan Pembayaran & Tunggakan Dasar.
-- **Pro**: Seluruh fitur Basic ditambah **Loket Kasir Cepat**, **Pembayaran Gabungan & Rekonsiliasi Bank**, **Impor Siswa Excel Staging**, **Kenaikan Kelas & Kelulusan Massal**, **Tanggungan Pemerintah / Beasiswa**, **Rekap Potensi Penerimaan & Kartu Pembayaran Siswa**, **Verifikasi QR Code Kuitansi**, **Portal Mandiri Siswa**, **Login Google OAuth**, dan **Manajemen Role & Log Audit**.
+Pemetaan fitur per paket diatur pada `config/spp.php` (kunci `features`). Saat ini **semua fitur rilis ini terdaftar sebagai `basic`**, dan belum ada halaman yang memakai trait `RequiresProTier` — sehingga paket Basic membuka seluruh fitur:
+
+- **Basic (rilis saat ini)**: seluruh modul — Data Master, Subsidi & Tanggungan Pemerintah, Kasir Cepat & Pembayaran Gabungan, Pengeluaran Sekolah, Kuitansi ber-QR Code, Kenaikan Kelas & Kelulusan, seluruh Laporan, Portal Siswa, Google OAuth, Manajemen Role, dan Log Audit.
+- **Pro (disiapkan untuk build berikutnya)**: penguncian fitur cukup dilakukan dengan menambahkan `RequiresProTier` pada halaman/resource terkait dan mengubah nilai pada `config('spp.features')`. Batas kuota siswa (mis. 200 siswa aktif pada paket Basic) belum diterapkan di kode.
 
 ## Persyaratan
 
