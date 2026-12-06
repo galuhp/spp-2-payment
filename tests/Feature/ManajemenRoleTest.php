@@ -97,6 +97,7 @@ class ManajemenRoleTest extends TestCase
 
         Livewire::test(ManajemenRole::class)
             ->set('akses.petugas.laporan', false)
+            ->set('akses.petugas.laporan_tunggakan', false)
             ->call('simpanAkses')
             ->assertHasNoErrors();
 

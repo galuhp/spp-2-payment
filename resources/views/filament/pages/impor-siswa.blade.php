@@ -10,7 +10,7 @@
 
     <div class="impor-siswa space-y-4">
         @if ($galat)
-            <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300" role="alert">
+            <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300" role="alert">
                 {{ $galat }}
             </div>
         @endif
@@ -31,15 +31,15 @@
 
                 <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     <div class="rounded-lg border border-slate-200 p-3 dark:border-gray-700">
-                        <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Berhasil disimpan</p>
+                        <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Berhasil disimpan</p>
                         <p class="mt-1 text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{{ $ringkasan['berhasil'] }}</p>
                     </div>
                     <div class="rounded-lg border border-slate-200 p-3 dark:border-gray-700">
-                        <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Dilewati</p>
+                        <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Dilewati</p>
                         <p class="mt-1 text-xl font-semibold text-rose-700 dark:text-rose-400 tabular-nums">{{ $ringkasan['dilewati'] }}</p>
                     </div>
                     <div class="rounded-lg border border-slate-200 p-3 dark:border-gray-700">
-                        <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Peringatan</p>
+                        <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Peringatan</p>
                         <p class="mt-1 text-xl font-semibold text-amber-700 dark:text-amber-400 tabular-nums">{{ $ringkasan['peringatan_tersimpan'] }}</p>
                     </div>
                 </div>
@@ -89,7 +89,7 @@
                             <option value="{{ $id }}">{{ $label }}</option>
                         @endforeach
                     </select>
-                    <p class="mt-1 text-[11px] text-slate-500 dark:text-gray-400">
+                    <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">
                         Siswa dalam 1 tingkat otomatis mengikuti tarif baku tingkatnya (contoh: Tingkat 10/11/12). Pilihan di atas digunakan sebagai acuan/default.
                     </p>
                     @error('spp_id')
@@ -121,7 +121,7 @@
                             @disabled($batchId !== null) />
                         <span>
                             <span class="block text-xs font-medium text-slate-900 dark:text-white">Perbarui data siswa yang sudah ada</span>
-                            <span class="mt-0.5 block text-[11px] leading-relaxed text-slate-500 dark:text-gray-400">
+                            <span class="mt-0.5 block text-xs leading-relaxed text-slate-500 dark:text-gray-400">
                                 Pencocokan NISN, lalu NIK, lalu NIS. Opsi ini mati secara default. Baris yang cocok akan ditimpa.
                             </span>
                         </span>
@@ -151,19 +151,19 @@
         @if ($batchId !== null)
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-4">
                 <div class="fi-section rounded-lg border border-slate-200/80 bg-white p-3 shadow-xs dark:border-white/10 dark:bg-gray-900">
-                    <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Total baris</p>
+                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Total baris</p>
                     <p class="mt-1 text-xl font-semibold text-slate-900 dark:text-white tabular-nums">{{ $ringkasanBatch['total'] ?? 0 }}</p>
                 </div>
                 <div class="fi-section rounded-lg border border-slate-200/80 bg-white p-3 shadow-xs dark:border-white/10 dark:bg-gray-900">
-                    <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Valid</p>
+                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Valid</p>
                     <p class="mt-1 text-xl font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">{{ $ringkasanBatch['valid'] ?? 0 }}</p>
                 </div>
                 <div class="fi-section rounded-lg border border-slate-200/80 bg-white p-3 shadow-xs dark:border-white/10 dark:bg-gray-900">
-                    <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Peringatan</p>
+                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Peringatan</p>
                     <p class="mt-1 text-xl font-semibold text-amber-700 dark:text-amber-400 tabular-nums">{{ $ringkasanBatch['peringatan'] ?? 0 }}</p>
                 </div>
                 <div class="fi-section rounded-lg border border-slate-200/80 bg-white p-3 shadow-xs dark:border-white/10 dark:bg-gray-900">
-                    <p class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Error</p>
+                    <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Error</p>
                     <p class="mt-1 text-xl font-semibold text-rose-700 dark:text-rose-400 tabular-nums">{{ $ringkasanBatch['error'] ?? 0 }}</p>
                 </div>
             </div>
@@ -275,7 +275,7 @@
                             <span wire:loading wire:target="simpan">Menyimpan...</span>
                         </x-filament::button>
                     @endif
-                    <p class="mt-2 text-[11px] text-slate-500 dark:text-gray-400">
+                    <p class="mt-2 text-xs text-slate-500 dark:text-gray-400">
                         Penyimpanan dilakukan per 500 baris dalam transaksi database. Baris error tidak disimpan.
                     </p>
                 </div>

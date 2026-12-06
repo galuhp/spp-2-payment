@@ -108,7 +108,7 @@
             <div class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
                 Rp {{ number_format($ringkasan['tagihan'], 0, ',', '.') }}
             </div>
-            <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                 SPP Rp {{ number_format($ringkasan['tagihan_spp'], 0, ',', '.') }}
                 &bull; Non-SPP Rp {{ number_format($ringkasan['tagihan_non_spp'], 0, ',', '.') }}
             </p>
@@ -119,7 +119,7 @@
             <div class="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                 Rp {{ number_format($ringkasan['dibayar'], 0, ',', '.') }}
             </div>
-            <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                 SPP Rp {{ number_format($ringkasan['dibayar_spp'], 0, ',', '.') }}
                 &bull; Non-SPP Rp {{ number_format($ringkasan['dibayar_non_spp'], 0, ',', '.') }}
             </p>
@@ -144,7 +144,7 @@
             <div class="mt-2 text-2xl font-bold text-primary-600 dark:text-primary-400">
                 {{ number_format($ringkasan['persentase'], 1, ',', '.') }}%
             </div>
-            <p class="mt-1 text-[11px] text-rose-600 dark:text-rose-400">
+            <p class="mt-1 text-xs text-rose-600 dark:text-rose-400">
                 Total tunggakan Rp {{ number_format($ringkasan['tunggakan'], 0, ',', '.') }}
             </p>
         </div>

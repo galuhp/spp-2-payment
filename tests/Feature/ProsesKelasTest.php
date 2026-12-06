@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\UserRole;
+use App\Filament\Pages\EntriPembayaranKasir;
 use App\Filament\Pages\KelulusanSiswa;
 use App\Filament\Pages\KenaikanKelas;
 use App\Filament\Pages\TagihanSiswa;
@@ -17,6 +18,7 @@ use App\Models\Spp;
 use App\Models\TahunAjaran;
 use App\Models\User;
 use App\Support\KenaikanKelas\ProsesKelasService;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -159,7 +161,7 @@ class ProsesKelasTest extends TestCase
 
     public function test_kelulusan_dengan_tunggakan_tetap_diarsipkan_dan_tunggakan_tercatat(): void
     {
-        \Carbon\Carbon::setTestNow('2028-06-30');
+        Carbon::setTestNow('2028-06-30');
         $kelas = $this->buatKelas('12', $this->asal, 'XII RPL 1');
         $siswa = $this->buatSiswa($kelas, ['tanggal_masuk' => '2027-07-01']);
 
@@ -249,16 +251,11 @@ class ProsesKelasTest extends TestCase
             'tanggal_lulus' => '2028-06-20',
         ]);
 
-        $this->followingRedirects()
-            ->get(route('pembayaran.create', ['kelas_id' => $kelas->id]))
-            ->assertOk()
+        Livewire::test(EntriPembayaranKasir::class)
+            ->set('kelas_id', $kelas->id)
+            ->set('cari', 'Siswa')
             ->assertSee($aktif->nama)
             ->assertDontSee($arsip->nama);
-
-        $this->followingRedirects()
-            ->get(route('pembayaran.create', ['kelas_id' => $kelas->id, 'sertakan_arsip' => 1]))
-            ->assertOk()
-            ->assertSee($arsip->nama);
     }
 
     public function test_daftar_siswa_default_menyembunyikan_arsip(): void

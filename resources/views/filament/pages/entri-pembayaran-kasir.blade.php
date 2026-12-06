@@ -67,7 +67,7 @@
                                             'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white' => $kelas_id !== $kelas->id,
                                         ])>
                                         {{ $kelas->nama_kelas }}{{ $kelas->jurusan?->kode ? ' ('.$kelas->jurusan->kode.')' : '' }}
-                                        <span class="ml-1.5 rounded-full bg-gray-200/70 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600 dark:bg-gray-700 dark:text-gray-300">{{ $kelas->siswas_count }}</span>
+                                        <span class="ml-1.5 rounded-full bg-gray-200/70 px-1.5 py-0.5 text-xs font-semibold text-gray-600 dark:bg-gray-700 dark:text-gray-300">{{ $kelas->siswas_count }}</span>
                                     </button>
                                 @endforeach
                             </div>
@@ -86,14 +86,14 @@
                         <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-gray-400">
                             <x-heroicon-o-magnifying-glass class="size-4" />
                         </span>
-                        <input type="search" wire:model.live.debounce.300ms="cari"
+                        <input type="search" aria-label="Cari siswa berdasarkan nama atau NISN" wire:model.live.debounce.300ms="cari"
                             x-init="$nextTick(() => $el.focus())" x-on:focus-cari.window="$nextTick(() => $el.focus())" autofocus
                             placeholder="Ketik nama atau NISN..."
                             class="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-gray-700 dark:bg-gray-950 dark:text-white">
                     </div>
 
                     @if (mb_strlen(trim($cari)) >= 2)
-                        <div class="mt-2 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
+                        <div aria-live="polite" wire:loading.class="opacity-60" wire:target="cari" class="mt-2 overflow-hidden rounded-lg border border-gray-200 dark:border-gray-700">
                             @forelse ($this->siswaHasil as $hasil)
                                 <button type="button" wire:key="hasil-{{ $hasil->id }}" wire:click="pilihSiswa({{ $hasil->id }})"
                                     class="flex w-full items-center justify-between gap-3 border-b border-gray-100 px-3.5 py-3 text-left text-sm transition last:border-b-0 hover:bg-primary-50/60 dark:border-gray-800 dark:hover:bg-primary-950/30">
@@ -116,7 +116,7 @@
             @endif
 
             @if ($galat)
-                <div class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                <div role="alert" class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
                     {{ $galat }}
                 </div>
             @endif
@@ -185,9 +185,9 @@
 
                                                 <span :class="hasMonthly(m.key) ? '' : 'hidden'" class="absolute right-2 top-2 text-xs">&check;</span>
                                                 <span :class="m.status === 'lunas' ? '' : 'hidden'" class="absolute right-2 top-2 text-xs">&check;</span>
-                                                <span :class="m.status === 'ditanggung' ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-sky-200/80 bg-sky-50 px-1.5 text-[10px] font-medium text-sky-700">Pemerintah</span>
-                                                <span :class="(m.status === 'tunggakan' && ! hasMonthly(m.key)) ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-amber-200/80 bg-amber-50 px-1.5 text-[10px] font-medium text-amber-700">Tunggakan</span>
-                                                <span :class="(m.status === 'berjalan' && ! hasMonthly(m.key)) ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-slate-200 bg-slate-100 px-1.5 text-[10px] font-medium text-slate-700 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200">Bulan ini</span>
+                                                <span :class="m.status === 'ditanggung' ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-sky-200/80 bg-sky-50 px-1.5 text-xs font-medium text-sky-700">Pemerintah</span>
+                                                <span :class="(m.status === 'tunggakan' && ! hasMonthly(m.key)) ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-amber-200/80 bg-amber-50 px-1.5 text-xs font-medium text-amber-700">Tunggakan</span>
+                                                <span :class="(m.status === 'berjalan' && ! hasMonthly(m.key)) ? '' : 'hidden'" class="absolute right-2 top-2 rounded border border-slate-200 bg-slate-100 px-1.5 text-xs font-medium text-slate-700 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200">Bulan ini</span>
                                             </button>
                                         </template>
                                     </div>

@@ -122,7 +122,7 @@
                                         {{ $p->labelKategori() }}
                                     </span>
                                     @if($sub = $p->subsidi())
-                                        <span class="inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 border border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50">
+                                        <span class="inline-flex items-center rounded-md bg-amber-50 px-1.5 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-700/50">
                                             Diskon {{ $sub->persentase }}%
                                         </span>
                                     @endif
@@ -131,7 +131,7 @@
                                     {{ $p->namaPos() }}
                                 </div>
                                 @if($p->catatan)
-                                    <div class="text-[11px] text-gray-400 mt-0.5">{{ $p->catatan }}</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">{{ $p->catatan }}</div>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-xs">

@@ -42,13 +42,13 @@
                                 <input type="search" id="cari-siswa" wire:model.live.debounce.300ms="cari"
                                     placeholder="Ketik nama, NISN, atau NIS..."
                                     class="w-full min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-                                <p class="mt-1 text-[11px] text-slate-500 dark:text-gray-400">Minimal 2 karakter. Hasil maksimal 20 siswa.</p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">Minimal 2 karakter. Hasil maksimal 20 siswa.</p>
                             </div>
 
                             <div>
                                 @if($this->siswa)
                                     <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-gray-700 dark:bg-gray-800/60">
-                                        <div class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Siswa terpilih</div>
+                                        <div class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Siswa terpilih</div>
                                         <div class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $this->siswa->nama }}</div>
                                         <div class="text-xs text-slate-500 dark:text-gray-400">
                                             NISN {{ $this->siswa->nisn ?: '-' }} &bull; {{ $this->siswa->kelas?->nama_kelas }} &bull; Masuk: {{ $this->siswa->tanggal_masuk ? (is_string($this->siswa->tanggal_masuk) ? \Carbon\Carbon::parse($this->siswa->tanggal_masuk)->translatedFormat('d M Y') : $this->siswa->tanggal_masuk->translatedFormat('d M Y')) : ($this->siswa->tahun_masuk ? 'Tahun ' . $this->siswa->tahun_masuk : '-') }}
@@ -227,7 +227,7 @@
                                         <td class="px-3 py-2 font-medium text-slate-800 dark:text-gray-200">{{ $tp['tahun_ajaran'] }}</td>
                                         <td class="px-3 py-2 text-slate-700 dark:text-gray-300">{{ $tp['bulan'] }}{{ !empty($tp['tahun']) ? ' ' . $tp['tahun'] : '' }}</td>
                                         <td class="px-3 py-2 text-center">
-                                            <span class="inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold {{ ($tp['tipe'] ?? '') === 'SPP' ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' }}">
+                                            <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-semibold {{ ($tp['tipe'] ?? '') === 'SPP' ? 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300' : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300' }}">
                                                 {{ $tp['tipe'] ?? 'Biaya' }}
                                             </span>
                                         </td>
@@ -285,7 +285,7 @@
                                                 Rp {{ number_format($spp['dibayar'], 0, ',', '.') }}
                                             </div>
                                             @if(($spp['potongan'] ?? 0) > 0)
-                                                <div class="text-[10px] text-slate-400 dark:text-gray-500 line-through tabular-nums">
+                                                <div class="text-xs text-slate-400 dark:text-gray-500 line-through tabular-nums">
                                                     Tarif: Rp {{ number_format($spp['nominal'], 0, ',', '.') }}
                                                 </div>
                                             @endif
@@ -313,7 +313,7 @@
                                                 <div class="mt-1.5 text-xs font-bold text-slate-800 dark:text-white tabular-nums">
                                                     Wajib: Rp {{ number_format($spp['wajib_bayar'], 0, ',', '.') }}
                                                 </div>
-                                                <div class="text-[10px] text-slate-400 dark:text-gray-500 line-through tabular-nums">
+                                                <div class="text-xs text-slate-400 dark:text-gray-500 line-through tabular-nums">
                                                     Tarif: Rp {{ number_format($spp['nominal'], 0, ',', '.') }}
                                                 </div>
                                             @else
@@ -330,7 +330,7 @@
                                         @foreach($bulan['pos_lain'] as $pos)
                                             <div>
                                                 <div class="flex items-start justify-between gap-1.5">
-                                                    <span class="truncate text-[11px] font-semibold text-slate-700 dark:text-gray-200" title="{{ $pos['nama'] }}">{{ $pos['nama'] }}</span>
+                                                    <span class="truncate text-xs font-semibold text-slate-700 dark:text-gray-200" title="{{ $pos['nama'] }}">{{ $pos['nama'] }}</span>
                                                     @if($pos['ditanggung'])
                                                         <x-ui.badge color="sky">Ditanggung</x-ui.badge>
                                                     @elseif($pos['lunas'])
@@ -350,13 +350,13 @@
                                                         @endif
                                                     @endif
                                                 </div>
-                                                <div class="mt-1 text-[11px] tabular-nums">
+                                                <div class="mt-1 text-xs tabular-nums">
                                                     @if($pos['ditanggung'])
                                                         <span class="font-semibold text-sky-700 dark:text-sky-300">Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
                                                     @elseif($pos['lunas'])
                                                         <span class="font-semibold text-emerald-700 dark:text-emerald-300">Rp {{ number_format($pos['dibayar'], 0, ',', '.') }}</span>
                                                         @if(($pos['potongan'] ?? 0) > 0)
-                                                            <span class="block text-[10px] text-slate-400 line-through">Tarif: Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
+                                                            <span class="block text-xs text-slate-400 line-through">Tarif: Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
                                                         @endif
                                                     @elseif($pos['status'] === 'sebagian')
                                                         <span class="text-emerald-700 dark:text-emerald-300">Dibayar Rp {{ number_format($pos['dibayar'], 0, ',', '.') }}</span>
@@ -364,7 +364,7 @@
                                                     @else
                                                         @if(($pos['persen_subsidi'] ?? 0) > 0)
                                                             <span class="font-bold text-slate-800 dark:text-white">Wajib: Rp {{ number_format($pos['wajib_bayar'], 0, ',', '.') }}</span>
-                                                            <span class="block text-[10px] text-slate-400 line-through">Tarif: Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
+                                                            <span class="block text-xs text-slate-400 line-through">Tarif: Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
                                                         @else
                                                             <span class="font-medium text-slate-500 dark:text-gray-400">Rp {{ number_format($pos['nominal'], 0, ',', '.') }}</span>
                                                         @endif
@@ -373,7 +373,7 @@
                                                 @if($pos['pembayaran'])
                                                     <a href="{{ auth()->user()?->isSiswa() ? route('portal.kuitansi', $pos['pembayaran']->id) : route('pembayaran.cetak', $pos['pembayaran']->id) }}"
                                                         target="_blank"
-                                                        class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-primary-600 hover:underline dark:text-primary-400">
+                                                        class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary-600 hover:underline dark:text-primary-400">
                                                         <x-filament::icon icon="heroicon-o-printer" class="size-3" />
                                                         Kuitansi
                                                     </a>
@@ -385,7 +385,7 @@
                             </div>
 
                             @if($jumlahPos > 1)
-                                <div class="mt-3 border-t border-slate-200/70 pt-2 text-[11px] text-slate-600 dark:border-gray-700 dark:text-gray-300">
+                                <div class="mt-3 border-t border-slate-200/70 pt-2 text-xs text-slate-600 dark:border-gray-700 dark:text-gray-300">
                                     Total: <span class="font-semibold tabular-nums">Rp {{ number_format($bulan['total'], 0, ',', '.') }}</span>
                                     @if($bulan['total_sisa'] > 0)
                                         <span class="block font-semibold text-rose-600 dark:text-rose-400 tabular-nums">Sisa Rp {{ number_format($bulan['total_sisa'], 0, ',', '.') }}</span>
@@ -433,7 +433,7 @@
                                         <x-ui.table.cell class="text-right font-medium tabular-nums">
                                             @if(($item['persen_subsidi'] ?? 0) > 0)
                                                 <div class="font-bold text-slate-900 dark:text-white">Rp {{ number_format($item['wajib_bayar'], 0, ',', '.') }}</div>
-                                                <div class="text-[11px] text-slate-400 line-through">Tarif: Rp {{ number_format($item['nominal'], 0, ',', '.') }}</div>
+                                                <div class="text-xs text-slate-400 line-through">Tarif: Rp {{ number_format($item['nominal'], 0, ',', '.') }}</div>
                                             @else
                                                 Rp {{ number_format($item['nominal'], 0, ',', '.') }}
                                             @endif

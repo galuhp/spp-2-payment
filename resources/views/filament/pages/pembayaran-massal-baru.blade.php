@@ -30,7 +30,7 @@
                     <input type="radio" wire:model.live="mode" value="kompetensi">
                     <span class="min-w-0">
                         <span class="block text-[13px] font-semibold text-gray-900 dark:text-white">Kompetensi Keahlian</span>
-                        <span class="mt-0.5 block text-[11px] leading-4 text-gray-500 dark:text-gray-400">
+                        <span class="mt-0.5 block text-xs leading-4 text-gray-500 dark:text-gray-400">
                             Tampilkan semua kelas dalam satu kompetensi keahlian, dari semua tingkat.
                         </span>
                     </span>
@@ -40,7 +40,7 @@
                     <input type="radio" wire:model.live="mode" value="tingkat">
                     <span class="min-w-0">
                         <span class="block text-[13px] font-semibold text-gray-900 dark:text-white">Tingkat Kelas</span>
-                        <span class="mt-0.5 block text-[11px] leading-4 text-gray-500 dark:text-gray-400">
+                        <span class="mt-0.5 block text-xs leading-4 text-gray-500 dark:text-gray-400">
                             Tampilkan semua kelas pada satu tingkat, dari semua kompetensi keahlian.
                         </span>
                     </span>
@@ -70,7 +70,7 @@
                             <input type="radio" wire:model.live="jurusan_id" value="{{ $jurusan->id }}">
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold text-gray-900 dark:text-white">{{ $jurusan->nama }}</span>
-                                <span class="mt-0.5 block font-mono text-[11px] text-gray-500 dark:text-gray-400">{{ $jurusan->kode }}</span>
+                                <span class="mt-0.5 block font-mono text-xs text-gray-500 dark:text-gray-400">{{ $jurusan->kode }}</span>
                             </span>
                         </label>
                     @empty
@@ -84,7 +84,7 @@
                             <input type="radio" wire:model.live="tingkat" value="{{ $nilai }}">
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold text-gray-900 dark:text-white">{{ $label }}</span>
-                                <span class="mt-0.5 block text-[11px] text-gray-500 dark:text-gray-400">Tingkat {{ $nilai }}</span>
+                                <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">Tingkat {{ $nilai }}</span>
                             </span>
                         </label>
                     @endforeach
@@ -111,7 +111,7 @@
                             <span class="min-w-0">
                                 <span class="block text-sm font-semibold text-gray-900 dark:text-white">{{ $kelas->nama_kelas }}</span>
                                 <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">{{ $kelas->jurusan?->nama ?? '-' }}</span>
-                                <span class="mt-2 flex flex-wrap items-center gap-2 text-[11px]">
+                                <span class="mt-2 flex flex-wrap items-center gap-2 text-xs">
                                     <span class="rounded-full bg-gray-100 px-2 py-0.5 font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300 tabular-nums">
                                         {{ $kelas->siswas_count }} siswa aktif
                                     </span>
@@ -159,7 +159,7 @@
 
                 <div class="mt-4 overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
                     <table class="w-full text-left text-sm">
-                        <thead class="bg-gray-50 text-[11px] uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
+                        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500 dark:bg-gray-800/60 dark:text-gray-400">
                             <tr>
                                 <th class="w-12 px-3 py-2.5 text-center">
                                     <input type="checkbox"
@@ -210,7 +210,7 @@
                 </div>
 
                 @if ($galat && ! $modal)
-                    <div class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+                    <div role="alert" class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
                         {{ $galat }}
                     </div>
                 @endif
@@ -250,11 +250,11 @@
                                 <span class="text-xs font-semibold text-primary-900 dark:text-primary-200">
                                     Tahun Ajaran {{ $infoTahunAjaran['tahun_ajaran'] }}
                                 </span>
-                                <span class="rounded-md bg-primary-100 px-2 py-0.5 text-[11px] font-medium text-primary-700 dark:bg-primary-900/60 dark:text-primary-300 tabular-nums">
+                                <span class="rounded-md bg-primary-100 px-2 py-0.5 text-xs font-medium text-primary-700 dark:bg-primary-900/60 dark:text-primary-300 tabular-nums">
                                     Juli {{ $infoTahunAjaran['tahun_mulai'] }} – Juni {{ $infoTahunAjaran['tahun_akhir'] }}
                                 </span>
                             </div>
-                            <p class="mt-0.5 text-[11px] text-primary-700/90 dark:text-primary-300/80">
+                            <p class="mt-0.5 text-xs text-primary-700/90 dark:text-primary-300/80">
                                 Semester Ganjil pada tahun {{ $infoTahunAjaran['tahun_mulai'] }} (Juli–Desember) &amp; Semester Genap pada tahun {{ $infoTahunAjaran['tahun_akhir'] }} (Januari–Juni).
                             </p>
                         </div>
@@ -288,7 +288,7 @@
                                                     ({{ (int) $tahunKalender === (int) $infoTahunAjaran['tahun_mulai'] ? 'Semester Ganjil • Jul–Des' : 'Semester Genap • Jan–Jun' }})
                                                 </span>
                                             </span>
-                                            <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400 tabular-nums">
+                                            <span class="text-xs font-medium text-gray-500 dark:text-gray-400 tabular-nums">
                                                 {{ count($daftarBulan) }} bulan terbuka
                                             </span>
                                         </div>
@@ -350,7 +350,7 @@
                                                         ({{ (int) $tahunKalender === (int) $infoTahunAjaran['tahun_mulai'] ? 'Semester Ganjil • Jul–Des' : 'Semester Genap • Jan–Jun' }})
                                                     </span>
                                                 </span>
-                                                <span class="text-[11px] font-medium text-gray-500 dark:text-gray-400 tabular-nums">
+                                                <span class="text-xs font-medium text-gray-500 dark:text-gray-400 tabular-nums">
                                                     {{ count($daftarBulan) }} bulan terbuka
                                                 </span>
                                             </div>
@@ -422,12 +422,12 @@
                         @endif
                     </div>
 
-                    <p class="text-[11px] leading-relaxed text-gray-500 dark:text-gray-400">
+                    <p class="text-xs leading-relaxed text-gray-500 dark:text-gray-400">
                         Tagihan yang sudah lunas atau ditanggung pemerintah untuk seorang siswa akan dilewati otomatis. Siswa yang seluruh item pilihannya sudah lunas tidak disertakan.
                     </p>
 
                     @if ($galat)
-                        <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+                        <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
                             {{ $galat }}
                         </div>
                     @endif
@@ -435,7 +435,7 @@
 
                 <div class="flex flex-col gap-4 border-t border-gray-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-800">
                     <div>
-                        <div class="text-[11px] uppercase tracking-wide text-gray-500 dark:text-gray-400">Estimasi Total</div>
+                        <div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Estimasi Total</div>
                         <div class="text-xl font-bold text-gray-900 dark:text-white tabular-nums">
                             Rp {{ number_format($totalEstimasi, 0, ',', '.') }}
                         </div>

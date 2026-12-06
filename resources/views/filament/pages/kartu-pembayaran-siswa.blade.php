@@ -118,7 +118,7 @@
                 <div class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">
                     Rp {{ number_format($ringkasan['tagihan_jatuh_tempo'], 0, ',', '.') }}
                 </div>
-                <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                     SPP Rp {{ number_format($ringkasan['tagihan_jatuh_tempo_spp'], 0, ',', '.') }}
                     &bull; Non-SPP Rp {{ number_format($ringkasan['tagihan_jatuh_tempo_non_spp'], 0, ',', '.') }}
                 </p>
@@ -129,7 +129,7 @@
                 <div class="mt-2 text-2xl font-bold text-emerald-600 dark:text-emerald-400">
                     Rp {{ number_format($ringkasan['total_dibayar'], 0, ',', '.') }}
                 </div>
-                <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Pembayaran valid pada tahun ajaran ini</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Pembayaran valid pada tahun ajaran ini</p>
             </div>
 
             <div class="fi-section rounded-xl bg-white p-5 shadow-xs ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
@@ -137,7 +137,7 @@
                 <div class="mt-2 text-2xl font-bold text-rose-600 dark:text-rose-400">
                     Rp {{ number_format($ringkasan['tunggakan_jatuh_tempo'], 0, ',', '.') }}
                 </div>
-                <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">Setelah memperhitungkan pembayaran</p>
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Setelah memperhitungkan pembayaran</p>
             </div>
 
             <div class="fi-section rounded-xl bg-white p-5 shadow-xs ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
@@ -145,7 +145,7 @@
                 <div class="mt-2 text-2xl font-bold {{ $ringkasan['saldo'] > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">
                     {{ $ringkasan['saldo'] < 0 ? '- ' : '' }}Rp {{ number_format(abs($ringkasan['saldo']), 0, ',', '.') }}
                 </div>
-                <p class="mt-1 text-[11px] text-gray-500 dark:text-gray-400">
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                     Total tagihan setahun Rp {{ number_format($ringkasan['total_tagihan'], 0, ',', '.') }}
                 </p>
             </div>

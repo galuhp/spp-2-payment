@@ -10,6 +10,7 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Validation\Rules\Unique;
 
 class SppForm
@@ -70,7 +71,7 @@ class SppForm
                     ->label('Tingkat Berlaku')
                     ->placeholder('Semua Tingkat (Berlaku untuk seluruh tingkat)')
                     ->options(fn (): array => ProfilSekolah::tingkatSppOptions())
-                    ->nullable()
+                    ->required(fn (Get $get): bool => $get('kategori') === Spp::KATEGORI_SPP)
                     ->helperText('Kosongkan jika tarif ini berlaku untuk semua tingkat siswa.')
                     ->unique(
                         ignoreRecord: true,
@@ -85,7 +86,9 @@ class SppForm
 
                             return $rule
                                 ->where('kategori', $kategori)
-                                ->where('nama', $nama)
+                                ->where(fn (Builder $query): Builder => filled($nama)
+                                    ? $query->where('nama', $nama)
+                                    : $query->whereNull('nama')->orWhere('nama', ''))
                                 ->where('tahun_ajaran', $get('tahun_ajaran'));
                         },
                     )

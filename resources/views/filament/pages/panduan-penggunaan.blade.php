@@ -151,12 +151,12 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <span class="rounded-md bg-primary-50 px-2 py-0.5 text-[11px] font-semibold text-primary-700 dark:bg-primary-950/50 dark:text-primary-300">
+                            <span class="rounded-md bg-primary-50 px-2 py-0.5 text-xs font-semibold text-primary-700 dark:bg-primary-950/50 dark:text-primary-300">
                                 9 Bab
                             </span>
                             <button
                                 type="button"
-                                class="inline-flex cursor-pointer items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-[11px] font-medium text-gray-600 transition hover:bg-gray-50 lg:hidden dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/5"
+                                class="inline-flex cursor-pointer items-center gap-1 rounded-md border border-gray-200 px-2 py-1 text-xs font-medium text-gray-600 transition hover:bg-gray-50 lg:hidden dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/5"
                                 @click="tocOpen = !tocOpen"
                                 :aria-expanded="tocOpen"
                                 aria-controls="panduan-toc"
@@ -179,7 +179,7 @@
                                     <x-filament::icon icon="heroicon-o-magnifying-glass" class="size-4" />
                                 </span>
                                 <input
-                                    id="panduan-cari"
+                                    id="panduan-cari" aria-label="Cari bab atau topik panduan"
                                     type="search"
                                     x-model="cari"
                                     placeholder="Cari bab atau topik&hellip;"
@@ -217,7 +217,7 @@
                                     />
                                     <span class="min-w-0">
                                         <span class="block truncate text-xs font-medium">{{ $bab['judul'] }}</span>
-                                        <span class="mt-0.5 block text-[10px] leading-snug text-gray-400 line-clamp-2 dark:text-gray-500">
+                                        <span class="mt-0.5 block text-xs leading-snug text-gray-400 line-clamp-2 dark:text-gray-500">
                                             {{ $bab['deskripsi'] }}
                                         </span>
                                     </span>

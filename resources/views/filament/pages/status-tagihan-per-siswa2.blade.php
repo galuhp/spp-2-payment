@@ -42,13 +42,13 @@
                                 <input type="search" id="cari-siswa" wire:model.live.debounce.300ms="cari"
                                     placeholder="Ketik nama, NISN, atau NIS..."
                                     class="w-full min-h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200 dark:border-gray-700 dark:bg-gray-900 dark:text-white">
-                                <p class="mt-1 text-[11px] text-slate-500 dark:text-gray-400">Minimal 2 karakter. Hasil maksimal 20 siswa.</p>
+                                <p class="mt-1 text-xs text-slate-500 dark:text-gray-400">Minimal 2 karakter. Hasil maksimal 20 siswa.</p>
                             </div>
 
                             <div>
                                 @if($this->siswa)
                                     <div class="rounded-lg border border-slate-200 bg-slate-50 p-3 dark:border-gray-700 dark:bg-gray-800/60">
-                                        <div class="text-[11px] font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Siswa terpilih</div>
+                                        <div class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-gray-400">Siswa terpilih</div>
                                         <div class="mt-1 font-semibold text-slate-900 dark:text-white">{{ $this->siswa->nama }}</div>
                                         <div class="text-xs text-slate-500 dark:text-gray-400">
                                             NISN {{ $this->siswa->nisn ?: '-' }} &bull; {{ $this->siswa->kelas?->nama_kelas }}
@@ -148,7 +148,7 @@
                         <div class="mt-1.5 text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
                             Rp {{ number_format($tagihan['totalNominal'], 0, ',', '.') }}
                         </div>
-                        <span class="text-[11px] text-slate-500 dark:text-gray-400">{{ $countWajib }} pos tagihan (di luar ditanggung)</span>
+                        <span class="text-xs text-slate-500 dark:text-gray-400">{{ $countWajib }} pos tagihan (di luar ditanggung)</span>
                     </div>
 
                     <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/50 p-4 dark:border-emerald-500/30 dark:bg-emerald-950/25">
@@ -156,7 +156,7 @@
                         <div class="mt-1.5 text-2xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
                             Rp {{ number_format($tagihan['totalDibayar'], 0, ',', '.') }}
                         </div>
-                        <span class="text-[11px] font-medium text-emerald-600 dark:text-emerald-400">{{ $tagihan['countLunas'] }} pos lunas / ditanggung</span>
+                        <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">{{ $tagihan['countLunas'] }} pos lunas / ditanggung</span>
                     </div>
 
                     <div class="rounded-xl border border-rose-100/80 bg-rose-50/30 p-4 dark:border-rose-500/20 dark:bg-rose-950/15">
@@ -164,7 +164,7 @@
                         <div class="mt-1.5 text-2xl font-bold text-rose-600 dark:text-rose-300 tabular-nums">
                             Rp {{ number_format($tagihan['totalSisa'], 0, ',', '.') }}
                         </div>
-                        <span class="text-[11px] font-medium text-rose-500 dark:text-rose-300">
+                        <span class="text-xs font-medium text-rose-500 dark:text-rose-300">
                             {{ $tagihan['countBelumLunas'] }} pos belum lunas
                             @if($tagihan['countSebagian'] > 0)
                                 &bull; {{ $tagihan['countSebagian'] }} dicicil
@@ -177,7 +177,7 @@
                         <div class="mt-1.5 text-2xl font-bold text-sky-700 dark:text-sky-400 tabular-nums">
                             Rp {{ number_format($tagihan['totalDitanggung'], 0, ',', '.') }}
                         </div>
-                        <span class="text-[11px] font-medium text-sky-600 dark:text-sky-400">{{ $tagihan['countDitanggung'] }} pos ditanggung</span>
+                        <span class="text-xs font-medium text-sky-600 dark:text-sky-400">{{ $tagihan['countDitanggung'] }} pos ditanggung</span>
                     </div>
                 </div>
             </x-ui.card>
@@ -209,21 +209,21 @@
                             aria-pressed="{{ $status_filter === 'semua' ? 'true' : 'false' }}"
                             class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 disabled:opacity-60 {{ $status_filter === 'semua' ? 'border-primary-200/80 bg-primary-50 font-semibold text-primary-700 dark:border-primary-500/30 dark:bg-primary-950/40 dark:text-primary-300' : 'border-transparent bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-gray-300' }}">
                             <span>Semua</span>
-                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-[10px] tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countSemua'] }}</span>
+                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-xs tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countSemua'] }}</span>
                         </button>
 
                         <button type="button" wire:click="setStatusFilter('lunas')" wire:loading.attr="disabled"
                             aria-pressed="{{ $status_filter === 'lunas' ? 'true' : 'false' }}"
                             class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 disabled:opacity-60 {{ $status_filter === 'lunas' ? 'border-emerald-200/80 bg-emerald-50 font-semibold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300' : 'border-transparent bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-gray-300' }}">
                             <span>Lunas / Ditanggung</span>
-                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-[10px] tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countLunas'] }}</span>
+                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-xs tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countLunas'] }}</span>
                         </button>
 
                         <button type="button" wire:click="setStatusFilter('belum_lunas')" wire:loading.attr="disabled"
                             aria-pressed="{{ $status_filter === 'belum_lunas' ? 'true' : 'false' }}"
                             class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400 disabled:opacity-60 {{ $status_filter === 'belum_lunas' ? 'border-rose-200/80 bg-rose-50 font-semibold text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/40 dark:text-rose-300' : 'border-transparent bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-gray-300' }}">
                             <span>Belum Lunas</span>
-                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-[10px] tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countBelumLunas'] }}</span>
+                            <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-xs tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countBelumLunas'] }}</span>
                         </button>
 
                         @if($tagihan['countSebagian'] > 0)
@@ -231,7 +231,7 @@
                                 aria-pressed="{{ $status_filter === 'sebagian' ? 'true' : 'false' }}"
                                 class="inline-flex items-center gap-1.5 rounded-lg border px-3 py-1 text-xs transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 disabled:opacity-60 {{ $status_filter === 'sebagian' ? 'border-amber-200/80 bg-amber-50 font-semibold text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-300' : 'border-transparent bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-gray-300' }}">
                                 <span>Sebagian / Dicicil</span>
-                                <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-[10px] tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countSebagian'] }}</span>
+                                <span class="rounded-full bg-white/70 px-1.5 py-0.5 text-xs tabular-nums text-slate-600 dark:bg-gray-900/60 dark:text-gray-300">{{ $tagihan['countSebagian'] }}</span>
                             </button>
                         @endif
 
@@ -264,8 +264,8 @@
                                             <span class="font-semibold text-slate-900 dark:text-white">
                                                 {{ $item['pos_tarif'] }}
                                             </span>
-                                            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-gray-400">
-                                                <span class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:bg-gray-800 dark:text-gray-300">
+                                            <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-gray-400">
+                                                <span class="inline-flex items-center rounded bg-slate-100 px-1.5 py-0.5 text-xs font-medium text-slate-600 dark:bg-gray-800 dark:text-gray-300">
                                                     {{ $item['kategori'] }}
                                                 </span>
                                                 <span>{{ $item['tipe'] }}</span>
@@ -333,7 +333,7 @@
                                     <td class="px-3 py-3 text-left text-xs uppercase tracking-wider text-slate-900 dark:text-white">
                                         Total {{ count($barisDihitung) }} baris
                                         @if($jumlahDitanggung > 0)
-                                            <span class="block text-[10px] font-normal normal-case tracking-normal text-slate-500 dark:text-gray-400">+ {{ $jumlahDitanggung }} pos ditanggung pemerintah</span>
+                                            <span class="block text-xs font-normal normal-case tracking-normal text-slate-500 dark:text-gray-400">+ {{ $jumlahDitanggung }} pos ditanggung pemerintah</span>
                                         @endif
                                     </td>
                                     <td class="px-3 py-3 text-right text-xs tabular-nums text-slate-900 dark:text-white">

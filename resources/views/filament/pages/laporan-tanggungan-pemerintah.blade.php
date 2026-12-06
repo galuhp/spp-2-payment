@@ -82,7 +82,7 @@
                                 </x-ui.table.cell>
                                 <x-ui.table.cell>
                                     <div class="text-xs font-semibold text-slate-900 dark:text-white">{{ $row->siswa?->nama ?? '-' }}</div>
-                                    <div class="text-[11px] text-slate-500 dark:text-gray-400">NISN {{ $row->siswa?->nisn ?: '-' }}</div>
+                                    <div class="text-xs text-slate-500 dark:text-gray-400">NISN {{ $row->siswa?->nisn ?: '-' }}</div>
                                 </x-ui.table.cell>
                                 <x-ui.table.cell class="text-xs text-slate-600 dark:text-gray-300">
                                     {{ $row->siswa?->kelas?->nama_kelas ?? '-' }}

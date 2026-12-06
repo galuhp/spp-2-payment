@@ -14,7 +14,7 @@
 
     <div class="space-y-5">
         @if ($galat)
-            <div class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
+            <div role="alert" class="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/30 dark:bg-rose-950/30 dark:text-rose-300">
                 {{ $galat }}
             </div>
         @endif
@@ -64,7 +64,7 @@
                         <label class="block text-xs font-medium text-slate-600 dark:text-gray-300">Kelas Tujuan (Batch / Default)</label>
                         @if ($kelas_tujuan_batch_id && $siswaList->isNotEmpty())
                             <button type="button" wire:click="terapkanKelasTujuanBatch"
-                                class="text-[11px] font-semibold text-primary-600 hover:underline dark:text-primary-400">
+                                class="text-xs font-semibold text-primary-600 hover:underline dark:text-primary-400">
                                 Terapkan ke semua
                             </button>
                         @endif

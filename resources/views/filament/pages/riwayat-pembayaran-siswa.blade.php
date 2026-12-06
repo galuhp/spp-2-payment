@@ -18,7 +18,7 @@
                 </div>
 
                 <div class="rounded-xl border border-emerald-200/80 bg-emerald-50/40 px-4 py-3 sm:text-right dark:border-emerald-500/30 dark:bg-emerald-950/30">
-                    <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Total Pembayaran Berhasil</div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Total Pembayaran Berhasil</div>
                     <div class="mt-1 text-xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">Rp {{ number_format($totalDibayar, 0, ',', '.') }}</div>
                 </div>
             </div>
@@ -76,7 +76,7 @@
                                 </x-ui.table.cell>
                                 <x-ui.table.cell>
                                     <div class="flex flex-wrap items-center gap-1.5">
-                                        <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold {{ $item->spp?->badgeClass() }}">
+                                        <span class="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-semibold {{ $item->spp?->badgeClass() }}">
                                             {{ $item->labelKategori() }}
                                         </span>
                                         <span class="text-xs font-semibold text-slate-900 dark:text-white">{{ $item->namaPos() }}</span>
