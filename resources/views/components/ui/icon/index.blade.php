@@ -24,9 +24,10 @@
         },
 
         'heroicons' => match ($variant) {
-            'solid', 'outline' => "heroicons::{$variant}.{$icon}",
-            'mini', 'micro' => "heroicons::{$variant}.solid.{$icon}",
-            default => "heroicons::outline.{$icon}",
+            'solid' => "heroicon-s-{$icon}",
+            'mini' => "heroicon-m-{$icon}",
+            'micro' => "heroicon-c-{$icon}",
+            default => "heroicon-o-{$icon}",
         },
 
         'bladekit' => $icon,

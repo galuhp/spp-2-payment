@@ -51,7 +51,7 @@
             </x-filament::button>
         </div>
 
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
                 <label class="mb-1 block text-xs font-medium text-gray-700 dark:text-gray-300">Tahun Ajaran</label>
                 <select wire:model.live="tahun_ajaran_id" class="laporan-field">
@@ -124,7 +124,7 @@
     @endif
 
     <!-- Summary Metrics -->
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
         <div class="fi-section rounded-xl bg-white p-5 shadow-xs ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
             <span class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">Siswa Ditampilkan</span>
             <div class="mt-2 text-2xl font-bold text-gray-900 dark:text-white">

@@ -174,7 +174,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+                                    <div class="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4">
                                         <template x-for="(m, index) in grupBulanan.months" :key="m.key">
                                             <button type="button" @click="toggleGroupMonth(gIndex, index)" :disabled="m.status === 'lunas' || m.status === 'ditanggung'"
                                                 :class="monthClass(m)"
