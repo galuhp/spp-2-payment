@@ -59,8 +59,8 @@
                     @endif
                     <div class="min-w-0">
                         <h1 class="text-[15px] font-black uppercase leading-tight tracking-[.02em]">{{ $sekolah->nama_sekolah }}</h1>
-                        <p class="mt-0.5 text-[11px] leading-snug text-zinc-600">{{ $sekolah->alamatLengkap() }}</p>
-                        <p class="text-[10px] leading-snug text-zinc-500">Telp. {{ $sekolah->no_telp }} &bull; NPSN: {{ $sekolah->npsn ?? '-' }}</p>
+                        <p class="mt-0.5 text-xs leading-snug text-zinc-600">{{ $sekolah->alamatLengkap() }}</p>
+                        <p class="text-xs leading-snug text-zinc-500">Telp. {{ $sekolah->no_telp }} &bull; NPSN: {{ $sekolah->npsn ?? '-' }}</p>
                     </div>
                 </div>
                 <div class="shrink-0 text-right">
@@ -71,7 +71,7 @@
             </div>
 
             <!-- Info -->
-            <div class="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-zinc-200 py-4 text-[11px]">
+            <div class="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-zinc-200 py-4 text-xs">
                 <div class="space-y-1">
                     <div class="flex gap-2">
                         <span class="w-24 shrink-0 text-zinc-500">Tanggal</span>
@@ -103,7 +103,7 @@
             </div>
 
             <!-- Tabel -->
-            <table class="mt-4 w-full table-fixed border-collapse text-[11px]">
+            <table class="mt-4 w-full table-fixed border-collapse text-xs">
                 <colgroup>
                     <col style="width: 6%">
                     <col style="width: 28%">
@@ -149,11 +149,11 @@
             </table>
 
             @if($halamanTerakhir)
-                <div class="signature-block mt-8 grid grid-cols-2 items-end gap-12 border-t border-zinc-200 pt-6 text-[10px]">
+                <div class="signature-block mt-8 grid grid-cols-2 items-end gap-12 border-t border-zinc-200 pt-6 text-xs">
                     <div class="text-center">
                         <p class="leading-snug text-zinc-600">Petugas / Bendahara,</p>
                         <div class="h-14"></div>
-                        <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ $gabungan->pemosting?->name ?? $gabungan->pembuat?->name }}</p>
+                        <p class="text-xs font-bold underline decoration-1 underline-offset-2">{{ $gabungan->pemosting?->name ?? $gabungan->pembuat?->name }}</p>
                     </div>
                     <div class="text-center">
                         <p class="leading-snug text-zinc-600">
@@ -161,7 +161,7 @@
                             Kepala Sekolah,
                         </p>
                         <div class="h-14"></div>
-                        <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ $sekolah->nama_kepala_sekolah ?? '-' }}</p>
+                        <p class="text-xs font-bold underline decoration-1 underline-offset-2">{{ $sekolah->nama_kepala_sekolah ?? '-' }}</p>
                     </div>
                 </div>
             @endif

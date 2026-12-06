@@ -23,7 +23,7 @@
     <ol class="flex items-center gap-2 text-xs font-semibold">
         @foreach($steps as $no => $label)
             <li class="flex items-center gap-2 {{ $no < 3 ? 'flex-1' : '' }}">
-                <span class="w-6 h-6 rounded-full flex items-center justify-center text-[11px] shrink-0
+                <span class="w-6 h-6 rounded-full flex items-center justify-center text-xs shrink-0
                     {{ $no < $step ? 'bg-emerald-500 text-white' : ($no === $step ? 'bg-zinc-900 text-white shadow-sm' : 'bg-zinc-200 text-zinc-500') }}">
                     {{ $no < $step ? '✓' : $no }}
                 </span>
@@ -62,7 +62,7 @@
 
             @foreach($kelasList->groupBy('tingkat') as $tingkat => $kelasGroup)
                 <div class="mb-3 last:mb-0">
-                    <div class="text-[11px] font-semibold text-zinc-400 mb-1.5">Kelas {{ $tingkat }}</div>
+                    <div class="text-xs font-semibold text-zinc-400 mb-1.5">Kelas {{ $tingkat }}</div>
                     <div class="flex flex-wrap gap-2">
                         @foreach($kelasGroup as $k)
                             <a href="{{ route('pembayaran.create', array_filter(['kelas_id' => $k->id, 'sertakan_arsip' => $sertakanArsip ? 1 : null])) }}"
@@ -88,7 +88,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <div class="text-xs font-bold uppercase tracking-wider text-zinc-600">2. Pilih Siswa &mdash; {{ $kelasTerpilih?->nama_kelas }}</div>
-                        <p class="text-[11px] text-zinc-500 mt-0.5">
+                        <p class="text-xs text-zinc-500 mt-0.5">
                             {{ $siswaKelas->count() }} siswa
                             @if($menunggak > 0)
                                 &bull; <span class="text-rose-600 font-semibold">{{ $menunggak }} siswa punya tunggakan SPP</span>
@@ -133,17 +133,17 @@
                                             <span class="ml-1 rounded-full bg-zinc-200 px-1.5 py-0.5 text-[9px] font-bold uppercase text-zinc-700">Arsip</span>
                                         @endif
                                     </div>
-                                    <div class="text-[11px] text-zinc-400 font-mono">NISN {{ $s->nisn }}</div>
+                                    <div class="text-xs text-zinc-400 font-mono">NISN {{ $s->nisn }}</div>
                                 </div>
                                 <div class="text-right shrink-0">
                                     @if($lunasSemua)
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">Lunas 12 bulan</span>
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">Lunas 12 bulan</span>
                                     @elseif($punyaTunggakan)
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">{{ $s->jumlah_tunggakan }} bln menunggak</span>
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">{{ $s->jumlah_tunggakan }} bln menunggak</span>
                                     @else
-                                        <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200/80">Sampai bulan ini lunas</span>
+                                        <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/80">Sampai bulan ini lunas</span>
                                     @endif
-                                    <div class="text-[10px] text-zinc-400 mt-0.5">{{ $s->jumlah_dibayar }}/12 dibayar</div>
+                                    <div class="text-xs text-zinc-400 mt-0.5">{{ $s->jumlah_dibayar }}/12 dibayar</div>
                                 </div>
                             </a>
                         @endforeach
@@ -188,7 +188,7 @@
                         class="px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2
                         {{ $activeTab === 'spp' ? 'bg-zinc-900 text-white shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
                         <span>Iuran SPP Bulanan</span>
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeTab === 'spp' ? 'bg-white/25 text-white' : 'bg-zinc-200 text-zinc-700' }}">
+                        <span class="px-1.5 py-0.5 rounded-full text-xs {{ $activeTab === 'spp' ? 'bg-white/25 text-white' : 'bg-zinc-200 text-zinc-700' }}">
                             {{ count($unpaidMonths) }} bln sisa
                         </span>
                     </button>
@@ -197,7 +197,7 @@
                         class="px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-2
                         {{ $activeTab === 'non_spp' ? 'bg-zinc-900 text-white shadow-xs' : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200' }}">
                         <span>Uang Gedung, Seragam & Pos Lain</span>
-                        <span class="px-1.5 py-0.5 rounded-full text-[10px] {{ $activeTab === 'non_spp' ? 'bg-white/25 text-white' : 'bg-zinc-200 text-zinc-700' }}">
+                        <span class="px-1.5 py-0.5 rounded-full text-xs {{ $activeTab === 'non_spp' ? 'bg-white/25 text-white' : 'bg-zinc-200 text-zinc-700' }}">
                             {{ $nonSppTarifs->count() }} pos
                         </span>
                     </button>
@@ -231,7 +231,7 @@
                                         tidak ada tunggakan, bulan berikutnya adalah <strong>{{ $rekomendasi }}</strong>.
                                     @endif
                                 </div>
-                                <div class="flex flex-wrap gap-2 text-[11px] font-semibold">
+                                <div class="flex flex-wrap gap-2 text-xs font-semibold">
                                     <button type="button" onclick="pilihBulan('next', 1)" class="px-3 py-1.5 rounded-lg bg-white border border-zinc-300 text-zinc-900 hover:bg-indigo-100 cursor-pointer">Bulan berikutnya ({{ $rekomendasi }})</button>
                                     @if($jatuhTempo->count() > 1)
                                         <button type="button" onclick="pilihBulan('due')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-50 cursor-pointer">Semua jatuh tempo ({{ $jatuhTempo->count() }})</button>
@@ -252,7 +252,7 @@
                                             onchange="hitungTotal()">
                                         <div>
                                             <div class="font-bold text-xs text-zinc-800">{{ $item['bulan'] }} {{ $item['tahun'] }}</div>
-                                            <div class="text-[11px] text-zinc-500">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</div>
+                                            <div class="text-xs text-zinc-500">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</div>
                                             @if($i === 0)
                                                 <span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[9px] font-bold">DISARANKAN</span>
                                             @elseif($item['jatuh_tempo'])
@@ -352,17 +352,17 @@
                                                     class="mt-1 w-4 h-4 text-zinc-900 border-zinc-300">
                                                 <div>
                                                     <div class="flex items-center gap-2">
-                                                        <span class="px-2 py-0.5 rounded text-[10px] font-bold border {{ $tarif->badgeClass() }}">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-bold border {{ $tarif->badgeClass() }}">
                                                             {{ $tarif->kategori }}
                                                         </span>
                                                         @if($tarif->nama)
                                                             <span class="text-xs font-bold text-zinc-900">{{ $tarif->nama }}</span>
                                                         @endif
                                                     </div>
-                                                    <div class="text-[11px] text-zinc-500 mt-1">
+                                                    <div class="text-xs text-zinc-500 mt-1">
                                                         Total Tarif: <strong class="text-zinc-800">Rp {{ number_format($item['nominal'], 0, ',', '.') }}</strong>
                                                     </div>
-                                                    <div class="text-[11px] text-zinc-500">
+                                                    <div class="text-xs text-zinc-500">
                                                         Sudah Dibayar: <span class="font-medium text-emerald-600">Rp {{ number_format($item['dibayar'], 0, ',', '.') }}</span>
                                                     </div>
                                                 </div>
@@ -370,11 +370,11 @@
 
                                             <div class="text-right shrink-0">
                                                 @if($isLunas)
-                                                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                                         Lunas
                                                     </span>
                                                 @else
-                                                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+                                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
                                                         Sisa Rp {{ number_format($item['sisa'], 0, ',', '.') }}
                                                     </span>
                                                 @endif
@@ -396,7 +396,7 @@
                                     placeholder="2500000"
                                     class="w-full pl-11 pr-3.5 py-2.5 rounded-xl border border-zinc-300 focus:outline-none focus:ring-2 focus:ring-zinc-400 text-sm font-semibold">
                             </div>
-                            <p class="text-[11px] text-zinc-400 mt-1">Bisa dilunasi sekaligus atau dibayar secara bertahap / cicilan.</p>
+                            <p class="text-xs text-zinc-400 mt-1">Bisa dilunasi sekaligus atau dibayar secara bertahap / cicilan.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

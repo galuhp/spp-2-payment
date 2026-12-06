@@ -12,10 +12,10 @@
             @endif
             <div class="min-w-0">
                 <h1 class="text-[15px] font-black uppercase leading-tight tracking-[.02em]">{{ $sekolah->nama_sekolah }}</h1>
-                <p class="mt-0.5 text-[11px] leading-snug text-zinc-600">
+                <p class="mt-0.5 text-xs leading-snug text-zinc-600">
                     {{ $sekolah->alamatLengkap() }} &bull; Telp. {{ $sekolah->no_telp }}
                 </p>
-                <p class="text-[10px] leading-snug text-zinc-500">
+                <p class="text-xs leading-snug text-zinc-500">
                     Website: {{ $sekolah->website ?? '-' }} &bull; NPSN: {{ $sekolah->npsn ?? '-' }}
                 </p>
             </div>
@@ -28,7 +28,7 @@
     </div>
 
     @if($pembayaran->isVoid())
-        <div class="mt-4 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-[11px] leading-relaxed text-rose-800">
+        <div role="alert" class="mt-4 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-xs leading-relaxed text-rose-800">
             <strong class="uppercase tracking-wide">Transaksi Dibatalkan</strong>
             @if($pembayaran->void_at)
                 &bull; {{ $pembayaran->void_at->translatedFormat('d F Y H:i') }}
@@ -40,7 +40,7 @@
     @endif
 
     <!-- Identitas Siswa & Detail Transaksi -->
-    <div class="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-zinc-200 py-4 text-[11px]">
+    <div class="grid grid-cols-2 gap-x-8 gap-y-1 border-b border-zinc-200 py-4 text-xs">
         <div class="space-y-1">
             <div class="flex gap-2">
                 <span class="w-24 shrink-0 text-zinc-500">Nama Siswa</span>
@@ -78,7 +78,7 @@
     </div>
 
     <!-- Rincian Pembayaran -->
-    <table class="kuitansi-table mt-4 w-full table-fixed border-collapse text-[11px]">
+    <table class="kuitansi-table mt-4 w-full table-fixed border-collapse text-xs">
         <colgroup>
             <col style="width: 6%">
             <col style="width: 56%">
@@ -128,11 +128,11 @@
     @endif
 
     <!-- QR Verifikasi & Tanda Tangan -->
-    <div class="kuitansi-signature mt-6 grid grid-cols-3 items-end gap-6 border-t border-zinc-200 pt-5 text-[10px]">
+    <div class="kuitansi-signature mt-6 grid grid-cols-3 items-end gap-6 border-t border-zinc-200 pt-5 text-xs">
         <div class="text-center">
             <p class="leading-snug text-zinc-600">Siswa / Orang Tua,</p>
             <div class="h-14"></div>
-            <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ $pembayaran->siswa?->nama }}</p>
+            <p class="text-xs font-bold underline decoration-1 underline-offset-2">{{ $pembayaran->siswa?->nama }}</p>
         </div>
         <div class="flex flex-col items-center justify-center text-center">
             <div class="inline-block rounded-lg border border-zinc-300 bg-white p-1.5 shadow-2xs">
@@ -147,7 +147,7 @@
                 Petugas Kasir,
             </p>
             <div class="h-14"></div>
-            <p class="text-[11px] font-bold underline decoration-1 underline-offset-2">{{ $pembayaran->user?->name }}</p>
+            <p class="text-xs font-bold underline decoration-1 underline-offset-2">{{ $pembayaran->user?->name }}</p>
         </div>
     </div>
 

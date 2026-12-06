@@ -66,7 +66,7 @@
                                 <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">
                                     Bukti Pembayaran Terverifikasi Sah
                                 </span>
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-zinc-900 text-white">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-bold uppercase bg-zinc-900 text-white">
                                     Lunas
                                 </span>
                             </div>
@@ -78,7 +78,7 @@
 
                     <!-- Highlighted Amount & Receipt Number -->
                     <div class="text-center py-3 px-4 rounded-xl bg-zinc-50 border border-zinc-200">
-                        <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Total Pembayaran Diterima</div>
+                        <div class="text-xs font-semibold uppercase tracking-wider text-zinc-500">Total Pembayaran Diterima</div>
                         <div class="text-2xl sm:text-3xl font-black text-zinc-900 mt-1">
                             Rp {{ number_format($totalBayar, 0, ',', '.') }}
                         </div>
@@ -91,7 +91,7 @@
                     <!-- Student & Payment Metadata -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                         <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
-                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Identitas Siswa</div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Identitas Siswa</div>
                             <div>
                                 <div class="text-zinc-500">Nama Lengkap</div>
                                 <div class="font-bold text-sm text-zinc-900">{{ $pembayaran->siswa?->nama }}</div>
@@ -107,7 +107,7 @@
                         </div>
 
                         <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2">
-                            <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Detail Transaksi</div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-zinc-400">Detail Transaksi</div>
                             <div class="flex justify-between gap-2">
                                 <span class="text-zinc-500">Tanggal Bayar</span>
                                 <span class="font-bold text-zinc-900">{{ $pembayaran->tgl_bayar->translatedFormat('d F Y') }}</span>
@@ -131,7 +131,7 @@
 
                     <!-- Paid Items Breakdown -->
                     <div>
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500 mb-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-2">
                             Rincian Pembayaran
                         </div>
                         <div class="rounded-xl border border-zinc-200 overflow-hidden">
@@ -149,7 +149,7 @@
                                             <td class="py-2.5 px-3">
                                                 <div class="font-medium text-zinc-900">{{ $trx->namaPos() }}</div>
                                                 @if($sub = $trx->subsidi())
-                                                    <div class="text-[10px] text-zinc-500 italic font-normal">* Potongan subsidi/diskon {{ $sub->persentase }}%</div>
+                                                    <div class="text-xs text-zinc-500 italic font-normal">* Potongan subsidi/diskon {{ $sub->persentase }}%</div>
                                                 @endif
                                             </td>
                                             <td class="py-2.5 px-3 text-center text-zinc-500">
@@ -175,7 +175,7 @@
                             $hasSubsidi = collect($relatedPayments)->contains(fn ($t) => $t->subsidi() !== null);
                         @endphp
                         @if($hasSubsidi)
-                            <p class="text-[10px] text-zinc-500 italic mt-2">
+                            <p class="text-xs text-zinc-500 italic mt-2">
                                 * Catatan: Nominal pembayaran telah memperhitungkan potongan subsidi/diskon siswa.
                             </p>
                         @endif
@@ -183,7 +183,7 @@
 
                     <!-- Print / Save PDF Action for Parents -->
                     <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-zinc-200 no-print">
-                        <p class="text-[11px] text-zinc-500 text-center sm:text-left">
+                        <p class="text-xs text-zinc-500 text-center sm:text-left">
                             Simpan halaman ini atau cetak sebagai arsip bukti pembayaran orang tua/wali.
                         </p>
                         <x-print-button onclick="window.print()" class="w-full shrink-0 sm:w-auto">
@@ -225,7 +225,7 @@
             </div>
         @endif
 
-        <p class="text-center text-[11px] text-zinc-500">
+        <p class="text-center text-xs text-zinc-500">
             &copy; {{ date('Y') }} {{ $sekolah->appName() }} &bull; {{ $sekolah->nama_sekolah }}
         </p>
     </div>

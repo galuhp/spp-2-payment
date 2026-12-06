@@ -72,15 +72,15 @@
                         {{ $isLunas ? 'bg-emerald-50/35 border-emerald-200/80' : 'bg-white border-slate-200' }}">
                         <div>
                             <div class="flex items-center justify-between mb-2">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border {{ $tarif->badgeClass() }}">
+                                <span class="px-2 py-0.5 rounded text-xs font-bold border {{ $tarif->badgeClass() }}">
                                     {{ $tarif->kategori }}
                                 </span>
                                 @if($isLunas)
-                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                         Lunas
                                     </span>
                                 @else
-                                    <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+                                    <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
                                         Belum Lunas
                                     </span>
                                 @endif
@@ -132,11 +132,11 @@
                     <div class="flex items-center justify-between mb-1">
                         <span class="text-xs font-bold text-zinc-800">{{ $item['bulan'] }}</span>
                         @if($item['lunas'])
-                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-[10px] font-bold">
+                            <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs font-bold">
                                 ✓
                             </span>
                         @else
-                            <span class="w-5 h-5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center justify-center text-[10px]">
+                            <span class="w-5 h-5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center justify-center text-xs">
                                 -
                             </span>
                         @endif
@@ -144,23 +144,23 @@
 
                     <div class="mt-2">
                         @if($item['lunas'])
-                            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                            <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                 Lunas
                             </span>
-                            <div class="text-[10px] text-zinc-500 mt-1">
+                            <div class="text-xs text-zinc-500 mt-1">
                                 {{ $item['pembayaran']->tgl_bayar->format('d/m/Y') }}
                             </div>
-                            <a href="{{ route('pembayaran.show', $item['pembayaran']->id) }}" class="mt-2 inline-block text-[10px] font-semibold text-zinc-900 hover:underline">
+                            <a href="{{ route('pembayaran.show', $item['pembayaran']->id) }}" class="mt-2 inline-block text-xs font-semibold text-zinc-900 hover:underline">
                                 Kuitansi &rarr;
                             </a>
                         @else
-                            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+                            <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
                                 Belum Lunas
                             </span>
-                            <div class="text-[10px] text-zinc-400 mt-1">
+                            <div class="text-xs text-zinc-400 mt-1">
                                 {{ $siswa->spp?->formattedNominal() }}
                             </div>
-                            <a href="{{ route('pembayaran.create', ['siswa_id' => $siswa->id]) }}" class="mt-2 inline-block text-[10px] font-semibold text-emerald-600 hover:underline">
+                            <a href="{{ route('pembayaran.create', ['siswa_id' => $siswa->id]) }}" class="mt-2 inline-block text-xs font-semibold text-emerald-600 hover:underline">
                                 + Bayar
                             </a>
                         @endif
@@ -197,7 +197,7 @@
                             <td class="py-3.5 px-4 text-xs">{{ $trx->tgl_bayar->format('d/m/Y') }}</td>
                             <td class="py-3.5 px-4">
                                 <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold border {{ $trx->spp?->badgeClass() }}">
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold border {{ $trx->spp?->badgeClass() }}">
                                         {{ $trx->labelKategori() }}
                                     </span>
                                     <span class="text-xs font-semibold text-zinc-900">{{ $trx->namaPos() }}</span>

@@ -74,7 +74,7 @@
                                 <a href="{{ route('siswa.show', $item->id) }}" class="font-bold text-zinc-900 hover:text-zinc-900 transition block">
                                     {{ $item->nama }}
                                 </a>
-                                <span class="inline-block text-[11px] text-zinc-400 font-medium">
+                                <span class="inline-block text-xs text-zinc-400 font-medium">
                                     {{ $item->jenis_kelamin === 'L' ? 'Laki-laki' : 'Perempuan' }}
                                 </span>
                             </td>

@@ -104,8 +104,8 @@
                     <a href="{{ $pembayaran->buktiUrl() }}" target="_blank" title="Buka halaman verifikasi bukti pembayaran publik" class="p-2 bg-white rounded-xl border border-zinc-200 shadow-xs hover:scale-[1.03] transition">
                         {!! $pembayaran->qrCodeSvg(92) !!}
                     </a>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-600 mt-2">QR Bukti Pembayaran</span>
-                    <a href="{{ $pembayaran->buktiUrl() }}" target="_blank" class="text-[11px] text-zinc-900 hover:underline mt-0.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-zinc-600 mt-2">QR Bukti Pembayaran</span>
+                    <a href="{{ $pembayaran->buktiUrl() }}" target="_blank" class="text-xs text-zinc-900 hover:underline mt-0.5">
                         Buka Link Verifikasi &rarr;
                     </a>
                 </div>

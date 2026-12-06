@@ -32,12 +32,12 @@
                 <div>
                     <div class="text-xs text-zinc-500 uppercase font-semibold">Tarif SPP Bulanan</div>
                     <div class="text-lg font-bold text-zinc-900">{{ $siswa->spp?->formattedNominal() ?? '-' }}</div>
-                    <div class="text-[11px] text-zinc-400">Tahun Ajaran {{ $siswa->spp?->tahun_ajaran }}</div>
+                    <div class="text-xs text-zinc-400">Tahun Ajaran {{ $siswa->spp?->tahun_ajaran }}</div>
                 </div>
                 <div class="sm:ml-6">
                     <div class="text-xs text-zinc-500 uppercase font-semibold">Total Pembayaran</div>
                     <div class="text-lg font-bold text-emerald-600">Rp {{ number_format($totalDibayar, 0, ',', '.') }}</div>
-                    <div class="text-[11px] text-zinc-400">{{ $riwayatPembayaran->count() }} bulan terbayar</div>
+                    <div class="text-xs text-zinc-400">{{ $riwayatPembayaran->count() }} bulan terbayar</div>
                 </div>
             </div>
         </x-ui.card>
@@ -55,11 +55,11 @@
                         <div class="flex items-center justify-between mb-1">
                             <span class="text-xs font-bold text-zinc-800">{{ $item['bulan'] }}</span>
                             @if($item['lunas'])
-                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-[10px] font-bold">
+                                <span class="w-5 h-5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center text-xs font-bold">
                                     ✓
                                 </span>
                             @else
-                                <span class="w-5 h-5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center justify-center text-[10px] font-bold">
+                                <span class="w-5 h-5 rounded-full bg-rose-50 text-rose-700 border border-rose-200/80 flex items-center justify-center text-xs font-bold">
                                     !
                                 </span>
                             @endif
@@ -67,20 +67,20 @@
 
                         <div class="mt-2">
                             @if($item['lunas'])
-                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
+                                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200/80">
                                     Lunas
                                 </span>
-                                <div class="text-[10px] text-zinc-500 mt-1">
+                                <div class="text-xs text-zinc-500 mt-1">
                                     {{ $item['pembayaran']->tgl_bayar->format('d/m/Y') }}
                                 </div>
-                                <a href="{{ route('portal.kuitansi', $item['pembayaran']->id) }}" target="_blank" class="mt-2 inline-block text-[10px] font-semibold text-zinc-900 hover:text-zinc-900">
+                                <a href="{{ route('portal.kuitansi', $item['pembayaran']->id) }}" target="_blank" class="mt-2 inline-block text-xs font-semibold text-zinc-900 hover:text-zinc-900">
                                     Cetak Bukti &rarr;
                                 </a>
                             @else
-                                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
+                                <span class="inline-block px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/80">
                                     Belum Lunas
                                 </span>
-                                <div class="text-[10px] text-zinc-400 mt-1">
+                                <div class="text-xs text-zinc-400 mt-1">
                                     {{ $siswa->spp?->formattedNominal() }}
                                 </div>
                             @endif
