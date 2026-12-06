@@ -7,6 +7,7 @@ use App\Models\Jurusan;
 use App\Models\Kelas;
 use App\Models\Pembayaran;
 use App\Models\PembayaranGabungan;
+use App\Models\ProfilSekolah;
 use App\Models\Siswa;
 use App\Models\Spp;
 use App\Support\Pembayaran\PembayaranService;
@@ -84,7 +85,7 @@ class CreatePembayaranGabungan extends CreateRecord
      */
     public function getTingkatOptionsProperty(): array
     {
-        return \App\Models\ProfilSekolah::tingkatSppOptions();
+        return ProfilSekolah::tingkatSppOptions();
     }
 
     /**
@@ -550,7 +551,8 @@ class CreatePembayaranGabungan extends CreateRecord
         foreach ($this->siswaTerpilih() as $siswa) {
             $terbuka = collect($service->tagihanTerbuka($siswa));
             $perBulan = $terbuka->where('tipe', 'spp')->keyBy('bulan');
-            $perPos = $terbuka->where('tipe', 'non_spp')->keyBy('spp_id');
+            $nonSppItems = $terbuka->where('tipe', 'non_spp');
+            $perPos = $nonSppItems->keyBy('spp_id');
 
             foreach ($bulan as $namaBulan) {
                 $item = $perBulan->get($namaBulan);
@@ -572,7 +574,7 @@ class CreatePembayaranGabungan extends CreateRecord
                 [$sppIdStr, $namaBulan] = array_pad(explode('|', $kunci, 2), 2, null);
                 $sppId = (int) $sppIdStr;
 
-                $item = $perPos->first(fn (array $i): bool => (int) ($i['spp_id'] ?? 0) === $sppId
+                $item = $nonSppItems->first(fn (array $i): bool => (int) ($i['spp_id'] ?? 0) === $sppId
                     && ($i['bulan'] ?? null) === $namaBulan);
 
                 if ($item) {

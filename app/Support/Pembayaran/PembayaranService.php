@@ -166,6 +166,13 @@ class PembayaranService
             }
 
             foreach (Spp::bulananUntukTingkat($t, $tahunMulai) as $tarifBulananLvl) {
+                $isTarifSppUtama = $tarifBulananLvl->kategori === Spp::KATEGORI_SPP
+                    && (blank($tarifBulananLvl->nama) || str_starts_with(mb_strtolower(trim((string) $tarifBulananLvl->nama)), 'spp'));
+
+                if ($isTarifSppUtama) {
+                    continue;
+                }
+
                 if (! $sppLvlUtama || (int) $tarifBulananLvl->id !== (int) $sppLvlUtama->id) {
                     $nonSppBulananList->push($tarifBulananLvl);
                 }

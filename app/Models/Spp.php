@@ -97,7 +97,7 @@ class Spp extends Model
             return null;
         }
 
-        $orderUtama = "CASE WHEN LOWER(COALESCE(nama, '')) LIKE '%tabungan%' THEN 1 ELSE 0 END";
+        $notTabunganSql = "LOWER(COALESCE(nama, '')) NOT LIKE '%tabungan%'";
 
         if ($tahunAjaran) {
             $exact = self::query()
@@ -105,7 +105,7 @@ class Spp extends Model
                 ->where('tipe', self::TIPE_BULANAN)
                 ->where('tahun_ajaran', $tahunAjaran)
                 ->where('tingkat', $tingkat)
-                ->orderByRaw($orderUtama)
+                ->whereRaw($notTabunganSql)
                 ->orderBy('id')
                 ->first();
 
@@ -119,7 +119,7 @@ class Spp extends Model
             ->where('kategori', self::KATEGORI_SPP)
             ->where('tipe', self::TIPE_BULANAN)
             ->where('tingkat', $tingkat)
-            ->orderByRaw($orderUtama)
+            ->whereRaw($notTabunganSql)
             ->orderByDesc('tahun_ajaran')
             ->orderBy('id')
             ->first();
@@ -135,7 +135,7 @@ class Spp extends Model
             ->where(function (Builder $query): void {
                 $query->whereNull('tingkat')->orWhere('tingkat', '');
             })
-            ->orderByRaw($orderUtama)
+            ->whereRaw($notTabunganSql)
             ->orderByDesc('tahun_ajaran')
             ->orderBy('id')
             ->first();
@@ -150,7 +150,7 @@ class Spp extends Model
             ->where(function (Builder $query): void {
                 $query->whereNull('tingkat')->orWhere('tingkat', '');
             })
-            ->orderByRaw($orderUtama)
+            ->whereRaw($notTabunganSql)
             ->orderByDesc('tahun_ajaran')
             ->orderBy('id')
             ->first();
@@ -162,7 +162,7 @@ class Spp extends Model
         return self::query()
             ->where('kategori', self::KATEGORI_SPP)
             ->where('tipe', self::TIPE_BULANAN)
-            ->orderByRaw($orderUtama)
+            ->whereRaw($notTabunganSql)
             ->orderBy('id')
             ->first();
     }
@@ -240,7 +240,12 @@ class Spp extends Model
             ->where('tipe', self::TIPE_BULANAN)
             ->where(function (Builder $query) use ($tahunMulai, $tahunAjaran): void {
                 $query->where('tahun_ajaran', $tahunAjaran)
-                    ->orWhereIn('tahun', [$tahunMulai, $tahunMulai + 1]);
+                    ->orWhere(function (Builder $sub) use ($tahunMulai): void {
+                        $sub->where(function (Builder $blankQuery): void {
+                            $blankQuery->whereNull('tahun_ajaran')
+                                ->orWhere('tahun_ajaran', '');
+                        })->whereIn('tahun', [$tahunMulai, $tahunMulai + 1]);
+                    });
             })
             ->where(function (Builder $query) use ($variasiTingkat): void {
                 $query->whereNull('tingkat')->orWhere('tingkat', '');

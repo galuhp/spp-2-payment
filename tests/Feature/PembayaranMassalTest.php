@@ -379,7 +379,7 @@ class PembayaranMassalTest extends TestCase
             ->assertSee('Juli');
         $this->get(route('pembayaran.gabungan.rekap', $gabungan))
             ->assertOk()
-            ->assertSee('REKAP PEMBAYARAN GABUNGAN');
+            ->assertSee('Rekap Pembayaran Gabungan');
     }
 
     public function test_wizard_melewati_bulan_yang_sudah_lunas(): void
