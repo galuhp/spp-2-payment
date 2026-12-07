@@ -65,7 +65,7 @@
         x-on:dragenter.prevent="menyeret = true"
         x-on:dragover.prevent="menyeret = true"
         x-on:dragleave.prevent="akhiriSeret($event)"
-        x-on:drop="menyeret = false"
+        x-on:drop.prevent="menyeret = false; if ($event.dataTransfer?.files?.length) { $refs.fileInput.files = $event.dataTransfer.files; $refs.fileInput.dispatchEvent(new Event('change', { bubbles: true })); }"
         @class([
             'impor-dropzone group relative flex cursor-pointer flex-col items-center justify-center gap-3 overflow-hidden rounded-2xl border-2 border-dashed px-5 py-8 text-center transition-colors duration-150 has-[:focus-visible]:border-primary-500 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-200 dark:has-[:focus-visible]:ring-primary-500/20',
             'border-slate-300 bg-slate-50/60 hover:border-primary-400 hover:bg-primary-50/40 dark:border-gray-700 dark:bg-white/[0.03] dark:hover:border-primary-500/60 dark:hover:bg-primary-500/5' => ! $pesanError,
@@ -73,6 +73,7 @@
         ])
     >
         <input
+            x-ref="fileInput"
             id="{{ $model }}"
             type="file"
             wire:model="{{ $model }}"
