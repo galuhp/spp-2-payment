@@ -29,7 +29,7 @@ class ImporDataMaster extends Page
     protected string $view = 'filament.pages.impor-data-master';
 
     #[Url(as: 'tab', history: true)]
-    public string $tabAktif = 'tarif';
+    public string $tabAktif = 'jurusan';
 
     public mixed $berkasTarif = null;
 
@@ -63,8 +63,8 @@ class ImporDataMaster extends Page
     {
         abort_unless(auth()->user()?->isAdmin(), 403);
 
-        if (! in_array($this->tabAktif, ['tarif', 'kelas', 'jurusan'], true)) {
-            $this->tabAktif = 'tarif';
+        if (! in_array($this->tabAktif, ['jurusan', 'kelas', 'tarif'], true)) {
+            $this->tabAktif = 'jurusan';
         }
 
         $this->tahun_ajaran_id = TahunAjaran::where('aktif', true)->value('id')
@@ -73,7 +73,7 @@ class ImporDataMaster extends Page
 
     public function getSubheading(): ?string
     {
-        return 'Unggah berkas Excel atau CSV untuk menambah dan memperbarui data tarif, kelas, serta jurusan sekaligus.';
+        return 'Unggah berkas Excel atau CSV untuk menambah dan memperbarui data jurusan, kelas, serta tarif sekaligus.';
     }
 
     /**
@@ -92,7 +92,7 @@ class ImporDataMaster extends Page
 
     public function setTab(string $tab): void
     {
-        if (! in_array($tab, ['tarif', 'kelas', 'jurusan'], true)) {
+        if (! in_array($tab, ['jurusan', 'kelas', 'tarif'], true)) {
             return;
         }
 

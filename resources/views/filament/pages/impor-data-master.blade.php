@@ -32,10 +32,10 @@
 
         $tabs = [
             [
-                'id' => 'tarif',
-                'label' => 'Impor Tarif',
-                'deskripsi' => 'SPP & biaya lainnya',
-                'ikon' => 'heroicon-o-banknotes',
+                'id' => 'jurusan',
+                'label' => 'Impor Jurusan',
+                'deskripsi' => 'Kompetensi keahlian',
+                'ikon' => 'heroicon-o-academic-cap',
             ],
             [
                 'id' => 'kelas',
@@ -44,10 +44,10 @@
                 'ikon' => 'heroicon-o-building-office-2',
             ],
             [
-                'id' => 'jurusan',
-                'label' => 'Impor Jurusan',
-                'deskripsi' => 'Kompetensi keahlian',
-                'ikon' => 'heroicon-o-academic-cap',
+                'id' => 'tarif',
+                'label' => 'Impor Tarif',
+                'deskripsi' => 'SPP & biaya lainnya',
+                'ikon' => 'heroicon-o-banknotes',
             ],
         ];
 
