@@ -54,6 +54,15 @@ class ImporDataMaster extends Page
      */
     public ?array $hasilJurusan = null;
 
+    /** @var array{kolom: array<int, string>, baris: array<int, array<string, mixed>>, total: int}|null */
+    public ?array $pratinjauTarif = null;
+
+    /** @var array{kolom: array<int, string>, baris: array<int, array<string, mixed>>, total: int}|null */
+    public ?array $pratinjauKelas = null;
+
+    /** @var array{kolom: array<int, string>, baris: array<int, array<string, mixed>>, total: int}|null */
+    public ?array $pratinjauJurusan = null;
+
     public static function canAccess(): bool
     {
         return auth()->user()?->isAdmin() ?? false;
@@ -97,6 +106,50 @@ class ImporDataMaster extends Page
         }
 
         $this->tabAktif = $tab;
+    }
+
+    public function updatedBerkasTarif(): void
+    {
+        $this->hasilTarif = null;
+        $this->pratinjauTarif = $this->buatPratinjau($this->berkasTarif);
+    }
+
+    public function updatedBerkasKelas(): void
+    {
+        $this->hasilKelas = null;
+        $this->pratinjauKelas = $this->buatPratinjau($this->berkasKelas);
+    }
+
+    public function updatedBerkasJurusan(): void
+    {
+        $this->hasilJurusan = null;
+        $this->pratinjauJurusan = $this->buatPratinjau($this->berkasJurusan);
+    }
+
+    /**
+     * @return array{kolom: array<int, string>, baris: array<int, array<string, mixed>>, total: int}|null
+     */
+    private function buatPratinjau(mixed $berkas): ?array
+    {
+        if (! $berkas || ! method_exists($berkas, 'getRealPath')) {
+            return null;
+        }
+
+        try {
+            $rows = app(ImporMasterService::class)->bacaSpreadsheet($berkas->getRealPath());
+
+            if ($rows === []) {
+                return null;
+            }
+
+            return [
+                'kolom' => array_keys($rows[0]),
+                'baris' => array_slice($rows, 0, 25),
+                'total' => count($rows),
+            ];
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     public function prosesImporTarif(): void
